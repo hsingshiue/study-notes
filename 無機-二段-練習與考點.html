@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無機二段 練習與考點（Ch2 + Ch3）</title>
+<style>
+  :root{--pink:#f6dce4;--pink-deep:#e7a9bd;--mist:#f7f4f2;--blue:#dbe8ee;--blue-deep:#9fc1d0;--ink:#33282e;--soft:#5d4f56;--accent:#b5485f;--paper:#fffdfc;--ok:#4f8a6b;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:linear-gradient(135deg,var(--pink),var(--mist) 45%,var(--blue));color:var(--ink);padding:20px 16px;line-height:1.6;min-height:100vh;}
+  .wrap{max-width:860px;margin:0 auto;}
+  .card{background:var(--paper);border-radius:14px;padding:14px 18px;margin-bottom:14px;border:1px solid rgba(231,169,189,.5);}
+  h1{font-size:21px;margin:0 0 6px;}
+  h2{font-size:17px;margin:0 0 8px;color:var(--accent);}
+  p{margin:4px 0;}
+  .steps{margin:4px 0;padding-left:20px;}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;}
+  button{font:inherit;border:1px solid var(--pink-deep);background:#fff;color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;}
+  button:hover{background:var(--pink);}
+  button.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .stat{font-size:14px;color:var(--soft);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;}
+  .q{background:#fff;border:1px solid #e8dbe0;border-radius:12px;padding:10px 12px;}
+  .q.known{border-color:var(--ok);background:#f3f9f5;}
+  .q.unknown{border-color:var(--accent);background:#fdf3f6;}
+  .f{font-size:22px;font-weight:700;letter-spacing:.5px;}
+  .tag{font-size:11px;color:#9a8f94;}
+  .ans{display:none;margin-top:6px;font-size:13.5px;border-top:1px dashed #e3d6db;padding-top:6px;}
+  .q.open .ans{display:block;}
+  .shape{font-weight:700;color:var(--accent);font-size:15px;}
+  .q .btns{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;}
+  .q .btns button{padding:2px 9px;font-size:12.5px;}
+  details{background:#fff;border:1px solid #e8dbe0;border-radius:12px;padding:9px 13px;margin-bottom:8px;}
+  summary{cursor:pointer;font-weight:600;}
+  details .a{margin-top:6px;color:var(--soft);font-size:14.5px;}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:6px;}
+  td,th{border:1px solid #e3d6db;padding:3px 6px;text-align:center;}
+  th{background:var(--mist);}
+  .hint{font-size:13px;color:var(--soft);}
+  h3{font-size:15px;margin:14px 0 5px;color:var(--ink);border-left:3px solid var(--pink-deep);padding-left:8px;}
+  .warn{background:#fdf3f6;border-left:3px solid var(--accent);padding:6px 11px;border-radius:8px;font-size:13.5px;margin:7px 0;}
+  @media (max-width:480px){.grid{grid-template-columns:1fr 1fr;}.f{font-size:19px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card">
+  <h1>無機二段｜練習 + 考點（Ch2 + Ch3）</h1>
+  <p>老師建議的讀法：<b>只看分子式</b>，自己畫出路易斯結構（含 formal charge、共振），再判斷 VSEPR 形狀。</p>
+  <p class="hint">分子練習在上面；<b>Ch2 原子結構考點 + 週期趨勢測驗在最下面</b>。紀錄只存在自己這台電腦。</p>
+  <ol class="steps">
+    <li>算價電子總數，先畫單鍵，外圍原子先滿八隅體（H 二隅體），剩下給中心原子</li>
+    <li>用 formal charge 調整，必要時改成雙鍵</li>
+    <li>數中心原子的 X（鍵結原子，雙鍵也只算 1）和 E（孤對），得到 AXₘEₙ</li>
+    <li>寫出<b>英文形狀名</b>（考試只認名字）</li>
+  </ol>
+  <p class="hint">SN = 5 的擺放：孤對、雙鍵、電負度小的原子放 equatorial；電負度大的放 axial。扭曲（distortion）不考。</p>
+</div>
+
+<div class="card">
+  <h2>第一部分：分子式 → 形狀（全部來自講義）</h2>
+  <div class="bar">
+    <button id="shuffle">重新打亂</button>
+    <button id="onlyUnknown">只看不會的</button>
+    <button id="openAll">全部翻開</button>
+    <button id="reset">清除紀錄</button>
+    <span class="stat" id="stat"></span>
+  </div>
+  <p class="hint">點分子式翻答案，再按「會」或「不會」。紀錄只存在這台電腦的瀏覽器。</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="card">
+  <h2>形狀英文名對照（寫完再看）</h2>
+  <table>
+    <tr><th>SN</th><th>E = 0</th><th>E = 1</th><th>E = 2</th><th>E = 3</th></tr>
+    <tr><td>2</td><td>linear</td><td></td><td></td><td></td></tr>
+    <tr><td>3</td><td>trigonal planar</td><td>bent (V-shaped)</td><td></td><td></td></tr>
+    <tr><td>4</td><td>tetrahedral</td><td>trigonal pyramidal</td><td>bent (V-shaped)</td><td></td></tr>
+    <tr><td>5</td><td>trigonal bipyramidal</td><td>seesaw</td><td>T-shaped</td><td>linear</td></tr>
+    <tr><td>6</td><td>octahedral</td><td>square pyramidal</td><td>square planar</td><td></td></tr>
+    <tr><td>7</td><td>pentagonal bipyramidal</td><td>（AX₆E，見 XeF₆）</td><td>pentagonal planar</td><td></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>第二部分：申論題「為什麼」（中文回答即可）</h2>
+  <p class="hint">先自己寫一兩句，再點開對照。數據都來自講義。</p>
+  <div id="essay"></div>
+</div>
+
+<div class="card">
+  <h2>第三部分：Ch2 原子結構｜考點速覽</h2>
+  <p class="hint">二段也考 Ch2。老師說<b>不考</b>：原子理論史、波函數／薛丁格／盒中粒子。量子數與節點是否考 → 考前跟同學確認。</p>
+
+  <h3>① 電子組態（背到 Zn，Z=30）</h3>
+  <p>填法順序：1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p…</p>
+  <p>兩個<b>例外</b>（半滿／全滿 d 比較穩）：</p>
+  <table>
+    <tr><th>元素</th><th>正常預期</th><th>實際（例外）</th></tr>
+    <tr><td>Cr</td><td>[Ar]3d⁴4s²</td><td><b>[Ar]3d⁵4s¹</b></td></tr>
+    <tr><td>Cu</td><td>[Ar]3d⁹4s²</td><td><b>[Ar]3d¹⁰4s¹</b></td></tr>
+  </table>
+  <p class="hint">離子：先拔 4s 再拔 3d（例 Fe²⁺ = [Ar]3d⁶）。</p>
+
+  <h3>② Hund 規則／交換能</h3>
+  <p>同能階的軌域先<b>各填一個、自旋平行</b>，再配對。</p>
+  <p><b>交換能</b>（exchange energy）：自旋平行的電子對越多越穩 → 半滿 p³、d⁵ 特別穩。<br>
+  <b>庫侖能</b>（coulombic）：兩電子擠在同一軌域會排斥，不利。</p>
+  <p class="hint">這就是 IE 例外（Be&gt;B、N&gt;O）的來源。</p>
+
+  <h3>③ Slater 有效核電荷　Z* = Z − S</h3>
+  <p>分組：[1s]　[2s 2p]　[3s 3p]　[3d]　[4s 4p]…　算某個電子受到的遮蔽 S：</p>
+  <table>
+    <tr><th>其他電子在哪</th><th>每個貢獻</th></tr>
+    <tr><td>跟它同一組</td><td>0.35（1s 組是 0.30）</td></tr>
+    <tr><td>n−1 層</td><td>0.85</td></tr>
+    <tr><td>n−2 以內</td><td>1.00</td></tr>
+  </table>
+  <p class="hint">d／f 電子：同組 0.35，左邊全部（含同 n 的 s、p）算 1.00。</p>
+  <p class="warn">⚠️ 兩個常犯錯：① <b>2s 和 2p 同組算 0.35</b>，不要當成 n−1；② 算完 S 記得 <b>Z − S</b>，別停在 S。</p>
+
+  <h3>④ 週期趨勢</h3>
+  <table>
+    <tr><th>趨勢</th><th>方向</th><th>例外</th></tr>
+    <tr><td>原子半徑</td><td>往右小、往下大</td><td>無例外</td></tr>
+    <tr><td>游離能 IE</td><td>往右上大</td><td>Be&gt;B（2↔13）、N&gt;O（15↔16）</td></tr>
+    <tr><td>電子親和力 EA</td><td>往右上大</td><td>Cl&gt;F、S&gt;O（第 2 週期太小太擠）</td></tr>
+    <tr><td>電負度 EN</td><td>往右上大，F 最大</td><td>N(3.04)&gt;S(2.58)</td></tr>
+  </table>
+  <p class="warn">⚠️ 最愛搞混：<b>IE 是 F&gt;Cl；EA 才 Cl&gt;F</b>。</p>
+</div>
+
+<div class="card">
+  <h2>第四部分：週期趨勢比大小（自我測驗）</h2>
+  <p class="hint">先自己判斷，再點開對照。</p>
+  <div id="trend"></div>
+</div>
+
+</div>
+
+<script>
+const M = [
+  // [分子式, AXE, 形狀, 備註]
+  ["BeCl₂","AX₂","linear","Be 不滿八隅體也可以"],
+  ["CO₂","AX₂","linear","雙鍵算 1 個 X"],
+  ["HCP","AX₂","linear","C 在中間，H–C≡P"],
+  ["XeF₂","AX₂E₃","linear","3 對孤對全在 equatorial"],
+  ["I₃⁻","AX₂E₃","linear","中心 I 有 3 對孤對"],
+  ["ICl₂⁻","AX₂E₃","linear",""],
+  ["BF₃","AX₃","trigonal planar","B 只有 6 個電子，是 Lewis acid"],
+  ["SO₃","AX₃","trigonal planar","有共振"],
+  ["CO₃²⁻","AX₃","trigonal planar","3 個共振結構"],
+  ["NO₃⁻","AX₃","trigonal planar","3 個共振結構，和 CO₃²⁻ 等電子"],
+  ["COF₂","AX₃","trigonal planar","C=O 雙鍵佔較大空間，F–C–F 108°"],
+  ["SnCl₂","AX₂E","bent (V-shaped)","Sn 有 1 對孤對，95°"],
+  ["CH₄","AX₄","tetrahedral","109.5°"],
+  ["NH₃","AX₃E","trigonal pyramidal","106.6°"],
+  ["H₂O","AX₂E₂","bent (V-shaped)","104.5°"],
+  ["NF₃","AX₃E","trigonal pyramidal","102.3°，比 NH₃ 小"],
+  ["OF₂","AX₂E₂","bent (V-shaped)","比 H₂O 小"],
+  ["PCl₃","AX₃E","trigonal pyramidal","100.3°"],
+  ["SeF₃⁺","AX₃E","trigonal pyramidal","94°"],
+  ["SO₄²⁻","AX₄","tetrahedral","最佳：2 個 S=O、2 個 S–O⁻"],
+  ["SO₃²⁻","AX₃E","trigonal pyramidal","S 有 1 對孤對"],
+  ["XeO₃","AX₃E","trigonal pyramidal","3 個 Xe=O，剩 1 對孤對"],
+  ["SO₂Cl₂","AX₄","tetrahedral","2 個 S=O"],
+  ["SNF₃","AX₄","tetrahedral","S≡N 三鍵，仍只算 1 個 X"],
+  ["SeOCl₂","AX₃E","trigonal pyramidal","Se=O 雙鍵＋1 對孤對"],
+  ["OPCl₃","AX₄","tetrahedral","P=O"],
+  ["O₂SF₂","AX₄","tetrahedral","F–S–F 96°"],
+  ["NF₄⁺","AX₄","tetrahedral","109.5°"],
+  ["PCl₅","AX₅","trigonal bipyramidal",""],
+  ["PF₅","AX₅","trigonal bipyramidal","axial 鍵比 equatorial 長"],
+  ["PCl₂F₃","AX₅","trigonal bipyramidal","2 個 F 在 axial"],
+  ["OSF₄","AX₅","trigonal bipyramidal","S=O 放 equatorial"],
+  ["SF₄","AX₄E","seesaw","孤對在 equatorial"],
+  ["IF₄⁺","AX₄E","seesaw",""],
+  ["SbF₄⁻","AX₄E","seesaw","155°、90°"],
+  ["IO₂F₂⁻","AX₄E","seesaw","I=O 與 I–O⁻ 共振（I 的 FC＝0、負電荷在 O）；孤對、2 個 O 放 equatorial，F 在 axial（上課例題）"],
+  ["IOF₃","AX₄E","seesaw","孤對、I=O 放 equatorial"],
+  ["ClF₃","AX₃E₂","T-shaped","2 對孤對在 equatorial"],
+  ["BrF₃","AX₃E₂","T-shaped","86.2°，講義寫 distorted T-shape"],
+  ["SF₆","AX₆","octahedral","90°"],
+  ["IF₅","AX₅E","square pyramidal","81.9°"],
+  ["TeF₅⁻","AX₅E","square pyramidal",""],
+  ["SF₅⁻","AX₅E","square pyramidal","講義寫 distorted square pyramid"],
+  ["XeOF₄","AX₅E","square pyramidal","O 在孤對的對面"],
+  ["IOF₄⁻","AX₅E","square pyramidal","89°"],
+  ["XeF₄","AX₄E₂","square planar","2 對孤對互相 180°"],
+  ["ICl₄⁻","AX₄E₂","square planar",""],
+  ["IF₇","AX₇","pentagonal bipyramidal","72°、90°"],
+  ["XeF₅⁻","AX₅E₂","pentagonal planar","2 對孤對在上下"],
+  ["IF₅²⁻","AX₅E₂","pentagonal planar",""],
+  ["XeF₆","AX₆E","distorted octahedral","孤對有立體效應，不是正八面體"],
+  ["BrF₆⁻","AX₆E","octahedral","孤對沒有立體效應（stereochemically inactive）"],
+  ["SCN⁻","C 在中心，AX₂","linear","最佳共振式：S=C=N⁻"],
+  ["OCN⁻","C 在中心，AX₂","linear","formal charge 推 ⁻O–C≡N，實驗上 O=C=N⁻ 為主"],
+  ["N₂O","N 在中心，AX₂","linear","N=N=O ↔ N≡N–O"],
+  ["C₂H₂","每個 C：AX₂","linear","H–C≡C–H"]
+];
+
+const E = [
+  ["為什麼 SF₄ 的孤對放 equatorial，不放 axial？",
+   "孤對排斥最大，要盡量少和鍵結電子成 90°。放 equatorial 時只有 2 個 90° 的 lp–bp；放 axial 會有 3 個 90°。所以放 equatorial 比較穩定（seesaw）。"],
+  ["為什麼 XeF₄ 是 square planar？",
+   "AX₄E₂ 有 2 對孤對，孤對之間排斥最大（lp–lp ≫ lp–bp > bp–bp）。2 對孤對放在相對的位置（180°），彼此離最遠，剩下 4 個 F 在同一平面。"],
+  ["為什麼鍵角 NH₃（106.6°）> NF₃（102.3°）？",
+   "F 的電負度比 H 大，把鍵結電子拉向自己、遠離 N。中心附近的鍵結電子變少，孤對可以擴張，把 F–N–F 壓得更小。H₂O > OF₂ 是同樣的原因。"],
+  ["為什麼 PF₃ < PCl₃ < PBr₃ < PI₃ 的鍵角越來越大？",
+   "兩個原因：① 電負度 F > Cl > Br > I，越下面越不會把電子拉離 P，鍵結電子越集中在 P 附近，彼此排斥較大；② 原子越大，外圍原子彼此越擠，也把角度撐開。"],
+  ["為什麼鍵角 H₂O > H₂S > H₂Se？",
+   "中心原子電負度 O > S > Se。中心原子電負度越大，鍵結電子越靠近中心，彼此排斥越大，角度越大。中心原子越大，鍵結電子也越分散。"],
+  ["為什麼 PF₅ 的 axial 鍵（157.7 pm）比 equatorial 鍵（153.4 pm）長？",
+   "axial 位置和 3 個 equatorial 鍵成 90°，受到的排斥比較大；equatorial 只和 2 個 axial 鍵成 90°。另外 equatorial 是 sp² 混成，s 成分多，鍵比較強、比較短。"],
+  ["PCl₂F₃ 中，為什麼 F 放 axial？（Bent's rule）",
+   "Bent's rule：電負度大的原子偏好 s 成分少的軌域。axial 的 s 成分少，所以電負度大的 F 放 axial；電負度小的 Cl 放 equatorial（s 成分多）。"],
+  ["比較 CF₃ 和 CH₃（群電負度與大小）",
+   "CF₃ 有 3 個 F 把電子拉走，群電負度大，接近 F（CF₃ > CHF₂ > CH₂F > CH₃）；CH₃ 的群電負度小。在 SN = 5 的分子中，CF₃ 像 F 一樣偏好 axial，CH₃ 偏好 equatorial。CF₃ 的體積也比 CH₃ 大（size effect）。"],
+  ["為什麼 (CF₃)₂SO₂ 的 C–S–C 角（102.0°）比 F₂SO₂ 的 F–S–F 角（96.1°）大很多？明明電負度差不多",
+   "CF₃ 的群電負度接近 F，照電負度應該角度也很小。但 CF₃ 體積大，彼此互相推開（size effect），所以角度變大，接近 (CH₃)₂SO₂ 的 102.6°。"],
+  ["為什麼 F₂SO₂ 的鍵角（96.1°）< Cl₂SO₂（100.3°）？",
+   "F 電負度比 Cl 大，把鍵結電子拉離 S，S 附近的電子變少、排斥變小，角度變小；Cl 也比較大，互相撐開。"],
+  ["為什麼 COF₂ 的 F–C–F 只有 108°，不是 120°？",
+   "C=O 雙鍵的電子比單鍵多，佔的空間較大，把兩個 C–F 擠在一起，F–C–F 變小，O=C–F 變大（126°）。排斥大小：lp–bp > 多重鍵–bp > bp–bp。"],
+  ["SN = 5 的分子中，雙鍵 O 為什麼放 equatorial？（例：OSF₄、IO₂F₂⁻）",
+   "雙鍵佔的空間大、排斥大，和孤對一樣要放在 90° 鄰居較少的 equatorial（2 個 90°），不放 axial（3 個 90°）。"],
+  ["為什麼 BF₃ 的 B–F 鍵長（131 pm）比單鍵（152 pm）短？",
+   "F 的孤對可以和 B 的空 p 軌域形成部分雙鍵（partial double bond）。BF₃ 的 B 只有 6 個電子，所以是 Lewis acid（electron pair acceptor）。"],
+  ["為什麼 NH₃ 的偶極（1.47 D）比 NF₃（0.23 D）大很多？",
+   "NH₃：N–H 鍵的偶極指向 N，和孤對的方向相同，互相加成。NF₃：N–F 鍵的偶極指向 F，和孤對的方向相反，大部分抵消。"],
+  ["OCN⁻ 的哪個共振結構比較重要？",
+   "formal charge 推測 ⁻O–C≡N 比較好（負電荷在電負度大的 O）。但質子化後 97% 是 HNCO，3% 是 HOCN，表示實際上 O=C=N⁻ 為主，⁻O–C≡N 也有一些貢獻。formal charge 是起點，最後要看實驗。"],
+  ["為什麼 CH₄ < SiH₄ < GeH₄ < SnH₄ 的沸點越來越高？",
+   "都是非極性分子，只有 London dispersion force。分子越大、電子越多，電子雲越容易被極化（polarizability 大），分散力越強，沸點越高。"],
+  ["為什麼 H₂O、HF、NH₃ 的沸點比同族的氫化物高很多？",
+   "N、O、F 電負度很大、原子又小，可以形成氫鍵（hydrogen bonding），分子間作用力比 London force 強很多。"]
+];
+
+const T = [
+  ["原子半徑：Na 還是 Cl 大？","Na。同週期往右半徑變小，Na 在左邊。"],
+  ["原子半徑：Al 還是 Si 大？","Al。往右變小，Si 在右邊；半徑沒有例外。"],
+  ["IE：Be 還是 B 大？","Be。2↔13 例外：B 要拔的是較高的 2p，比較好拔。"],
+  ["IE：N 還是 O 大？","N。15↔16 例外：N 是半滿 2p³ 特別穩。"],
+  ["IE：Na 還是 Mg 大？","Mg。不是例外位置，照往右變大。"],
+  ["IE：Mg 還是 Al 大？","Mg。2↔13 例外（Be&gt;B 的第三週期版）。"],
+  ["IE：P 還是 S 大？","P。15↔16 例外：P 半滿 3p³ 穩。"],
+  ["IE：F 還是 Cl 大？","F。同族往上 IE 大。⚠️ 這是 IE，不是 EA！"],
+  ["EA：Cl 還是 F 大？","Cl。F 太小太擠，塞電子排斥大，EA 反而輸 Cl（全元素 EA 最大是 Cl）。"],
+  ["EA：S 還是 O 大？","S。同理 O 太小太擠。"],
+  ["電負度：N 還是 S 大？","N（3.04 &gt; 2.58）。想 NH₃ 會氫鍵、H₂S 幾乎不會。"],
+  ["電負度：O 還是 N 大？","O。往右上越大，F&gt;O&gt;N。"]
+];
+
+const KEY = "inorg2_shape_marks";
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch(e) {} };
+let order = M.map((_, i) => i);
+let onlyUnknown = false;
+
+function shuffle(){ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} }
+
+function render(){
+  const g = document.getElementById("grid"); g.innerHTML = "";
+  order.forEach(i => {
+    if (onlyUnknown && marks[i] !== "u") return;
+    const [f, axe, shape, note] = M[i];
+    const d = document.createElement("div");
+    d.className = "q" + (marks[i]==="k" ? " known" : marks[i]==="u" ? " unknown" : "");
+    d.innerHTML = `<div class="f">${f}</div><div class="tag">點一下看答案</div>
+      <div class="ans">${axe}<br><span class="shape">${shape}</span>${note ? "<br>" + note : ""}</div>
+      <div class="btns"><button data-m="k">會</button><button data-m="u">不會</button></div>`;
+    d.querySelector(".f").onclick = d.querySelector(".tag").onclick = () => d.classList.toggle("open");
+    d.querySelectorAll(".btns button").forEach(b => b.onclick = () => { marks[i] = b.dataset.m; save(); render(); });
+    g.appendChild(d);
+  });
+  const k = Object.values(marks).filter(v => v==="k").length, u = Object.values(marks).filter(v => v==="u").length;
+  document.getElementById("stat").textContent = `共 ${M.length} 題｜會 ${k}｜不會 ${u}｜未作答 ${M.length-k-u}`;
+}
+
+document.getElementById("shuffle").onclick = () => { shuffle(); render(); };
+document.getElementById("onlyUnknown").onclick = e => { onlyUnknown = !onlyUnknown; e.target.classList.toggle("on", onlyUnknown); render(); };
+document.getElementById("openAll").onclick = () => document.querySelectorAll(".q").forEach(q => q.classList.add("open"));
+document.getElementById("reset").onclick = () => { if (confirm("清除所有會／不會的紀錄？")) { marks = {}; save(); render(); } };
+
+document.getElementById("essay").innerHTML = E.map(([q,a], n) =>
+  `<details><summary>${n+1}. ${q}</summary><div class="a">${a}</div></details>`).join("");
+
+document.getElementById("trend").innerHTML = T.map(([q,a], n) =>
+  `<details><summary>${n+1}. ${q}</summary><div class="a">${a}</div></details>`).join("");
+
+shuffle(); render();
+</script>
+</body>
+</html>
