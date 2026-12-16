@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化數期末 重點與預測</title>
+
+
+
+<style>
+  :root{
+    --bg:#f8f4f6; --card:#ffffff; --soft:#fbf1f4; --soft2:#eef4f8;
+    --pink:#d98ba0; --pink-d:#b25873; --blue:#7fa8c4; --blue-d:#3f6d8c;
+    --ink:#1f1d24; --muted:#5d5866; --line:#ead9e0; --red:#a3243b; --gold:#b98a2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15px;line-height:1.75}
+  header{background:linear-gradient(150deg,#e9b3c2 0%,#c9dbe8 100%);padding:2.2rem 1rem 1.8rem;text-align:center}
+  header h1{font-size:1.7rem;letter-spacing:.02em;color:#2a1f27}
+  header p{color:#4a3f48;font-size:.92rem;margin-top:.2rem}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-top:.8rem}
+  .chips span{background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:.15rem .75rem;font-size:.85rem;font-weight:600;color:#3a2f37}
+  .chips span.hot{background:#2a1f27;color:#fff;border-color:#2a1f27}
+  nav{position:sticky;top:0;z-index:10;background:rgba(248,244,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:.3rem;overflow-x:auto;padding:.5rem 1rem;white-space:nowrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.85rem;padding:.2rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff}
+  main{max-width:860px;margin:0 auto;padding:1rem 16px 3rem}
+  section{margin-top:1.6rem}
+  h2{font-size:1.25rem;border-left:5px solid var(--pink);padding-left:.6rem;margin-bottom:.7rem}
+  h3{font-size:1.05rem;margin-bottom:.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.9rem;box-shadow:0 1px 4px rgba(120,80,100,.06)}
+  .date{font-size:.78rem;font-weight:700;color:#fff;background:var(--blue-d);border-radius:6px;padding:.05rem .45rem}
+  .one{background:var(--soft);border:1px dashed var(--pink);border-radius:10px;padding:.55rem .8rem;margin:.4rem 0 .6rem;font-weight:600}
+  .one::before{content:"要記的一句　";color:var(--pink-d);font-size:.8rem;font-weight:700}
+  ul,ol{padding-left:1.25rem}
+  li{margin:.2rem 0}
+  .warn{background:#fff7e8;border:1px solid #efd29a;border-radius:10px;padding:.6rem .8rem;margin-top:.5rem;font-size:.93rem}
+  .stars{color:var(--red);font-size:.85rem;letter-spacing:.05em}
+  .sig,.goal,.fml{border-radius:8px;padding:.35rem .7rem;margin:.35rem 0;font-size:.93rem}
+  .sig{background:var(--soft2);border-left:4px solid var(--blue)}
+  .sig::before{content:"訊號 → 招式　";font-weight:700;color:var(--blue-d)}
+  .goal{background:#f3f0f8;border-left:4px solid #9a8cc0}
+  .goal::before{content:"要求　";font-weight:700;color:#5e4f8c}
+  .fml{background:#fbf6ea;border-left:4px solid var(--gold)}
+  .fml::before{content:"附公式　";font-weight:700;color:#8a6516}
+  .cmp{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+  .cmp::before{content:"對照期中　";font-weight:700;color:var(--pink-d)}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0}
+  th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  .tw{overflow-x:auto}
+  details{background:var(--soft2);border-radius:10px;padding:.5rem .8rem;margin:.45rem 0}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:.3rem}
+  .fig{margin:.6rem 0}
+  .fig svg{width:100%;height:auto;display:block}
+  .fig figcaption{font-size:.85rem;color:var(--muted);text-align:center}
+  .final{background:#2a1f27;color:#fbeff3;border-radius:14px;padding:1rem 1.1rem}
+  .final h2{border-left-color:#e9b3c2;color:#fff}
+  .final li{margin:.35rem 0}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:2rem}
+
+  .mdisp{overflow-x:auto;overflow-y:hidden;padding:.3rem 0;text-align:center}
+  math{font-size:1.12em}
+  .mdisp math{font-size:1.18em}
+</style>
+</head>
+<body>
+<header>
+  <h1>化學數學 期末</h1>
+  <p>期中後重點整理＋照期中考古題推測的考題</p>
+  <div class="chips"><span class="hot">12/17（四）15:20–17:10</span><span>107 教室</span><span>工具：好寫的筆</span></div>
+</header>
+<nav>
+  <a href="#plan">考前提醒</a><a href="#scope">範圍</a><a href="#notes">四堂重點</a><a href="#predict">預測</a><a href="#solve">解法</a><a href="#quiz">小測驗</a><a href="#card">公式卡</a>
+</nav>
+<main>
+
+<section id="plan">
+  <h2>考前提醒</h2>
+  <div class="card">
+    <ul>
+      <li><b>工具只寫「好寫的筆」</b>，可能不能用計算機，所以數字題下面附了手算法。</li>
+      <li><b>每一步都寫出來</b>：先寫「要求：___」，寫出用的公式，再代入。推導題看過程給分。</li>
+      <li><b>比較好拿分的兩題</b>：P5 最可能速率（只要微分）、P2 歸一化（代一條積分公式）。</li>
+      <li>老師說考完之後到 1/14 都可以當補考（make-up）機會，除非自己放棄。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>範圍說明</h2>
+  <div class="card">
+    <ul>
+      <li>老師的考試公告：基本技能是「微積分」，英文寫 <i>derivatives and integrate over differential equations</i>。12/9 的公告寫「如何推導和解出量子論、熱（動）力學中的微分／積分方程式」。</li>
+      <li>這份是根據 11/19、11/26、12/3、12/10 四堂的板書，加上 2025 期中考古題的出題方式整理的。</li>
+    </ul>
+    <div class="warn">沒有期末考古題，「預測」那段是照期中考古題的出法推測的，不是老師公布的範圍。<b>沒涵蓋到的</b>：12/10 只有一張板書，那堂如果還講了別的，這裡沒有；期中前的量子（類氫原子、箱中粒子）只放了答案速查，沒有重新展開。</div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>期中後四堂重點</h2>
+
+  <div class="card">
+    <h3><span class="date">11/19</span>熱力學第一、第二定律</h3>
+    <div class="one">孤立系統的能量不變 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span>；熵只會變大 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>S</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math></span>；熵用 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>k</mi><mi>ln</mi><mo>⁡</mo><mi>W</mi></mrow></semantics></math></span> 算。</div>
+    <ul>
+      <li>W＝系統的微觀狀態數（number of micro-states）</li>
+      <li>不可逆（irreversible）＝自然（natural）＝自發（spontaneous）的過程 → <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>S</mi><mo>&gt;</mo><mn>0</mn></mrow></semantics></math></span></li>
+      <li>第一類、第二類永動機都做不出來</li>
+      <li>統計的設定：N 個相同（identical）、不可區分（indistinguishable）、互相獨立（independent）的粒子，能階 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub></mrow></semantics></math></span> 上有 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub></mrow></semantics></math></span> 個</li>
+      <li>兩個限制：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo><mi>N</mi></mrow></semantics></math></span>（closed system）、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mi>E</mi></mrow></semantics></math></span>（isolated system）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="date">11/26</span>Boltzmann 分布與配分函數</h3>
+    <div class="one">粒子在能階 i 的機率 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup><mi>q</mi></mfrac></mstyle></mrow></semantics></math></span>，q 是把每個能階的 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup></mrow></semantics></math></span> 加起來，<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mrow><mi>k</mi><mi>T</mi></mrow></mfrac></mstyle></mrow></semantics></math></span>。</div>
+    <ul>
+      <li>配分函數（partition function）：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup></mrow></semantics></math></span>；<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1.3806</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>23</mn></mrow></msup><mtext>&nbsp;</mtext><mrow><mi mathvariant="normal">J</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">K</mi></mrow></mrow></semantics></math></span></li>
+      <li>熵：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>k</mi><mi>ln</mi><mo>⁡</mo><mi>W</mi><mo>=</mo><mo>−</mo><mi>N</mi><mi>k</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub><mi>ln</mi><mo>⁡</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></semantics></math></span>，再推成 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>U</mi><mo>−</mo><mi>U</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mi>T</mi></mfrac></mstyle><mo>+</mo><mi>N</mi><mi>k</mi><mi>ln</mi><mo>⁡</mo><mi>q</mi></mrow></semantics></math></span></li>
+      <li>內能：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><mi>U</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>N</mi><msub><mrow><mo fence="true">(</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>ln</mi><mo>⁡</mo><mi>q</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>β</mi></mrow></mfrac></mstyle><mo fence="true">)</mo></mrow><mi>V</mi></msub></mrow></semantics></math></span></li>
+      <li>三個定義：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>U</mi><mo>+</mo><mi>p</mi><mi>V</mi></mrow></semantics></math></span>（焓）、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>H</mi><mo>−</mo><mi>T</mi><mi>S</mi></mrow></semantics></math></span>（Gibbs 自由能）、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>U</mi><mo>−</mo><mi>T</mi><mi>S</mi></mrow></semantics></math></span>（Helmholtz 自由能）</li>
+      <li>證明 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>k</mi><mi>T</mi></mrow></semantics></math></span>：用理想氣體算出每個分子 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>E</mi><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow></semantics></math></span>，x、y、z 各 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow></semantics></math></span></li>
+      <li>右上角的高斯積分（後面解題一直用）：</li>
+    </ul>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><mrow><mn>2</mn><msup><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></mfrac></mrow></semantics></math></div></span>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">!</mo><mo stretchy="false">!</mo></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>a</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mfrac><mi>π</mi><mi>a</mi></mfrac></msqrt></mrow></semantics></math></div></span>
+  </div>
+
+  <div class="card">
+    <h3><span class="date">12/3</span>Maxwell–Boltzmann 速率分布</h3>
+    <div class="one"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>C</mi><mo>⋅</mo><mn>4</mn><mi>π</mi><msup><mi>v</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mi>k</mi><mi>T</mi></mrow></msup></mrow></semantics></math></span>；三種速率由小到大：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>&lt;</mo><mo stretchy="false">⟨</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>&lt;</mo><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub></mrow></semantics></math></span>。</div>
+    <ul>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mi>q</mi></mfrac></mstyle></mrow></semantics></math></span>，<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mn>4</mn><mi>π</mi><msup><mi>v</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mi>k</mi><mi>T</mi></mrow></msup><mi>d</mi><mi>v</mi></mstyle></mrow></semantics></math></span>（連續版的配分函數）</li>
+      <li>三種速率：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></mstyle></msqrt></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>8</mn><mi>k</mi><mi>T</mi></mrow><mrow><mi>π</mi><mi>m</mi></mrow></mfrac></mstyle></msqrt></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>3</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></mstyle></msqrt></mrow></semantics></math></span></li>
+    </ul>
+    <figure class="fig">
+      <svg viewBox="0 0 620 272" role="img" aria-label="N2 與 H2 在 300 K 的速率分布">
+        <line x1="50" y1="220" x2="595" y2="220" stroke="#5d5866" stroke-width="1.2"></line>
+        <line x1="50" y1="220" x2="50" y2="28" stroke="#5d5866" stroke-width="1.2"></line>
+        <g font-size="18" fill="#5d5866" text-anchor="middle">
+          <text x="50" y="242">0</text><text x="185" y="242">1000</text><text x="320" y="242">2000</text><text x="455" y="242">3000</text><text x="575" y="242">4000</text>
+          <text x="545" y="265">v（m/s）</text>
+        </g>
+        <text x="58" y="40" font-size="18" fill="#5d5866">f(v)</text>
+        <polyline points="50.0,220.0 55.4,215.9 60.8,204.0 66.2,185.6 71.6,162.5 77.0,137.1 82.4,111.9 87.8,89.1 93.2,70.6 98.6,57.7 104.0,51.0 109.4,50.7 114.8,56.1 120.2,66.4 125.6,80.2 131.0,96.3 136.4,113.5 141.8,130.6 147.2,146.8 152.6,161.5 158.0,174.4 163.4,185.2 168.8,194.0 174.2,201.1 179.6,206.5 185.0,210.6 190.4,213.5 195.8,215.7 201.2,217.2 206.6,218.2 212.0,218.9 217.4,219.3 222.8,219.6 228.2,219.7 233.6,219.9 239.0,219.9 244.4,220.0 249.8,220.0 255.2,220.0 260.6,220.0 266.0,220.0 271.4,220.0 276.8,220.0 282.2,220.0 287.6,220.0 293.0,220.0 298.4,220.0 303.8,220.0 309.2,220.0 314.6,220.0 320.0,220.0 325.4,220.0 330.8,220.0 336.2,220.0 341.6,220.0 347.0,220.0 352.4,220.0 357.8,220.0 363.2,220.0 368.6,220.0 374.0,220.0 379.4,220.0 384.8,220.0 390.2,220.0 395.6,220.0 401.0,220.0 406.4,220.0 411.8,220.0 417.2,220.0 422.6,220.0 428.0,220.0 433.4,220.0 438.8,220.0 444.2,220.0 449.6,220.0 455.0,220.0 460.4,220.0 465.8,220.0 471.2,220.0 476.6,220.0 482.0,220.0 487.4,220.0 492.8,220.0 498.2,220.0 503.6,220.0 509.0,220.0 514.4,220.0 519.8,220.0 525.2,220.0 530.6,220.0 536.0,220.0 541.4,220.0 546.8,220.0 552.2,220.0 557.6,220.0 563.0,220.0 568.4,220.0 573.8,220.0 579.2,220.0 584.6,220.0 590.0,220.0" fill="none" stroke="#b25873" stroke-width="2.4"></polyline>
+        <polyline points="50.0,220.0 55.4,219.9 60.8,219.7 66.2,219.3 71.6,218.7 77.0,218.0 82.4,217.2 87.8,216.2 93.2,215.1 98.6,213.8 104.0,212.5 109.4,211.0 114.8,209.5 120.2,207.9 125.6,206.2 131.0,204.4 136.4,202.6 141.8,200.8 147.2,198.9 152.6,197.1 158.0,195.3 163.4,193.4 168.8,191.6 174.2,189.9 179.6,188.2 185.0,186.6 190.4,185.0 195.8,183.5 201.2,182.2 206.6,180.9 212.0,179.7 217.4,178.6 222.8,177.7 228.2,176.9 233.6,176.1 239.0,175.6 244.4,175.1 249.8,174.7 255.2,174.5 260.6,174.4 266.0,174.4 271.4,174.6 276.8,174.8 282.2,175.2 287.6,175.6 293.0,176.2 298.4,176.8 303.8,177.6 309.2,178.4 314.6,179.3 320.0,180.2 325.4,181.2 330.8,182.3 336.2,183.4 341.6,184.5 347.0,185.7 352.4,186.9 357.8,188.2 363.2,189.4 368.6,190.6 374.0,191.9 379.4,193.1 384.8,194.4 390.2,195.6 395.6,196.8 401.0,198.0 406.4,199.1 411.8,200.3 417.2,201.4 422.6,202.4 428.0,203.5 433.4,204.5 438.8,205.5 444.2,206.4 449.6,207.3 455.0,208.1 460.4,208.9 465.8,209.7 471.2,210.5 476.6,211.2 482.0,211.8 487.4,212.4 492.8,213.0 498.2,213.6 503.6,214.1 509.0,214.6 514.4,215.0 519.8,215.5 525.2,215.8 530.6,216.2 536.0,216.6 541.4,216.9 546.8,217.2 552.2,217.4 557.6,217.7 563.0,217.9 568.4,218.1 573.8,218.3 579.2,218.5 584.6,218.6 590.0,218.8" fill="none" stroke="#3f6d8c" stroke-width="2.4"></polyline>
+        <g stroke-dasharray="3 3" stroke-width="1">
+          <line x1="107" y1="50" x2="107" y2="220" stroke="#b25873"></line>
+          <line x1="262.4" y1="174.4" x2="262.4" y2="220" stroke="#3f6d8c"></line>
+          <line x1="289.6" y1="175.8" x2="289.6" y2="220" stroke="#3f6d8c"></line>
+          <line x1="310.1" y1="178.5" x2="310.1" y2="220" stroke="#3f6d8c"></line>
+        </g>
+        <text x="128" y="62" font-size="21" font-weight="700" fill="#b25873">N₂：峰在 422 m/s</text>
+        <text x="330" y="158" font-size="21" font-weight="700" fill="#3f6d8c">H₂：峰在 1573 m/s</text>
+      </svg>
+      <figcaption>同樣 300 K：H₂ 比較輕，曲線往右移、變矮變寬。藍色虛線由左到右是 H₂ 的 v<sub>mp</sub>、⟨v⟩、v<sub>rms</sub></figcaption>
+    </figure>
+    <ul>
+      <li>理想氣體動力論（kinetic model）的 4 個假設：分子間沒有作用力；隨機運動（random motion）；彈性碰撞；分子不佔體積（point mass：分子比分子間距離小很多）</li>
+      <li>能量均分定理（equipartition theorem）：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mi>x</mi><mn>2</mn></msubsup><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow></semantics></math></span></li>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>d</mi><mi>q</mi><mo>+</mo><mi>d</mi><mi>w</mi></mrow></semantics></math></span>；可逆而且只有膨脹功時 → <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>T</mi><mi>d</mi><mi>S</mi><mo>−</mo><mi>P</mi><mi>d</mi><mi>V</mi></mrow></semantics></math></span>（老師框起來）；U、T、S、P、V 都是狀態函數（state functions）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="date">12/10</span>回頭複習量子</h3>
+    <div class="one"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover><mo>=</mo><mover accent="true"><mi>T</mi><mo>^</mo></mover><mo>+</mo><mover accent="true"><mi>V</mi><mo>^</mo></mover></mrow></semantics></math></span>；動能算符 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>T</mi><mo>^</mo></mover><mo>=</mo><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi mathvariant="normal">ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mstyle><msup><mi mathvariant="normal">∇</mi><mn>2</mn></msup></mrow></semantics></math></span>；動量算符 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mo>−</mo><mi>i</mi><mi mathvariant="normal">ℏ</mi><mi mathvariant="normal">∇</mi></mrow></semantics></math></span>。</div>
+    <ul>
+      <li>Schrödinger（1927）的數學模型：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover><mi mathvariant="normal">Ψ</mi><mo>=</mo><mi>i</mi><mi mathvariant="normal">ℏ</mi><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="normal">Ψ</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></mfrac></mstyle></mrow></semantics></math></span></li>
+      <li>Laplace operator：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">∇</mi><mn>2</mn></msup><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">∂</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">∂</mi><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow></semantics></math></span></li>
+      <li>尺度：原子核約 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>15</mn></mrow></msup></mrow></semantics></math></span> m、原子 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext>&nbsp;</mtext><mover accent="true"><mtext>A</mtext><mo>˚</mo></mover><mo>=</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup></mrow></semantics></math></span> m、行星約 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mn>0</mn><mn>6</mn></msup></mrow></semantics></math></span> m；化學是 central science</li>
+      <li>期末前特地回來複習量子 → 量子題很可能還會出</li>
+    </ul>
+  </div>
+</section>
+
+<section id="predict">
+  <h2>照期中考古題推測</h2>
+  <div class="card">
+    <p>期中的 7 題其實是<b>拿同一個波函數 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>Z</mi><mi>r</mi></mrow></msup></mrow></semantics></math></span> 一路做下去</b>：證積分公式 → 微分驗證 → 歸一化 → 算平均值 → 微分＝0 找極值 → 比較 He⁺ 和 H。</p>
+    <p style="margin-top:.4rem">期中後剛好有一個結構一模一樣的東西：<b>Maxwell–Boltzmann 的 f(v)</b>。12/3 的板書還直接寫了「<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>f</mi><mi mathvariant="normal">/</mi><mi>d</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">?</mo></mrow></semantics></math></span>」和「Estimate ⟨v⟩, v<sub>rms</sub> for N₂, H₂ at 300 K」。</p>
+    <div class="tw">
+    <table>
+      <tbody><tr><th>期中考的題</th><th>用的招</th><th>期末可能出</th><th>機率</th></tr>
+      <tr><td>1. 證 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>x</mi><mi>n</mi></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi>x</mi></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><msup><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac></mrow></semantics></math></span></td><td>歸納＋分部積分</td><td>P1 證高斯積分</td><td class="stars">★★</td></tr>
+      <tr><td>2. <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>Z</mi><mi>r</mi></mrow></msup></mrow></semantics></math></span> 是不是本征函數</td><td>微分代進 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover></mrow></semantics></math></span></td><td>P8 量子：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover><mi>ψ</mi><mo>=</mo><mi>E</mi><mi>ψ</mi></mrow></semantics></math></span> 怎麼來、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>T</mi><mo>^</mo></mover><mo>=</mo><msup><mover accent="true"><mi>p</mi><mo>^</mo></mover><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mi>m</mi></mrow></semantics></math></span></td><td class="stars">★★</td></tr>
+      <tr><td>3. 歸一化求 C</td><td>積分＝1</td><td>P2 歸一化 f(v)</td><td class="stars">★★★</td></tr>
+      <tr><td>4–6. ⟨T⟩、⟨V⟩、⟨r⟩</td><td>算平均值的積分</td><td>P3 ⟨v⟩、P4 v<sub>rms</sub> 與 ⟨E⟩ = 3/2 kT</td><td class="stars">★★★</td></tr>
+      <tr><td>7. dR/dr = 0 找極值、二階判斷、比較 He⁺ 和 H</td><td>微分＝0</td><td>P5 最可能速率、P6 比較 N₂ 和 H₂</td><td class="stars">★★★</td></tr>
+      <tr><td>（期中沒有）</td><td>Lagrange 乘數</td><td>P7 推導 Boltzmann 分布</td><td class="stars">★★</td></tr>
+      <tr><td>（期中沒有）</td><td>偏微分</td><td>P9 從 q 推 U；從 dU 推 dH、dA、dG</td><td class="stars">★</td></tr>
+    </tbody></table>
+    </div>
+    <p class="cmp" style="margin-top:.2rem">★ 是推測，不是老師說的。</p>
+  </div>
+</section>
+
+<section id="solve">
+  <h2>預測題解法</h2>
+  <div class="card" style="background:var(--soft2)">
+    所有速率題都先寫一行 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>m</mi><mrow><mn>2</mn><mi>k</mi><mi>T</mi></mrow></mfrac></mstyle></mrow></semantics></math></span>，f(v) 就變成 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>⋅</mo><mn>4</mn><mi>π</mi><msup><mi>v</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup></mrow></semantics></math></span>，後面比較好寫。
+  </div>
+
+  <div class="card">
+    <h3>P5 最可能速率 v<sub>mp</sub> <span class="stars">★★★ 最推薦先拿</span></h3>
+    <div class="sig">most probable speed、最可能、極大值 → 令 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>d</mi><mi>v</mi></mrow></mfrac></mstyle><mo>=</mo><mn>0</mn></mrow></semantics></math></span></div>
+    <div class="goal">讓 f(v) 最高的那個 v，答案會是 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>2</mn><mi>k</mi><mi>T</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow></msqrt></mrow></semantics></math></span></div>
+    <p><b>步驟 1｜微分</b>（<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow></semantics></math></span> 和 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup></mrow></semantics></math></span> 相乘，用乘法律）</p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>d</mi><mi>v</mi></mrow></mfrac><mo>=</mo><mn>4</mn><mi>π</mi><mi>C</mi><mrow><mo fence="true">(</mo><mn>2</mn><mi>v</mi><mo>−</mo><mn>2</mn><mi>a</mi><msup><mi>v</mi><mn>3</mn></msup><mo fence="true">)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup></mrow></semantics></math></div></span>
+    <p style="font-size:.9rem;color:var(--muted)">板書寫成 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>π</mi><mi>C</mi><mi>v</mi> <msup><mi>e</mi><mrow><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mi>k</mi><mi>T</mi></mrow></msup><mo>−</mo><mn>4</mn><mi>π</mi><mi>C</mi><msup><mi>v</mi><mn>3</mn></msup><mfrac><mi>m</mi><mrow><mi>k</mi><mi>T</mi></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mi>k</mi><mi>T</mi></mrow></msup></mrow></semantics></math></span>，是同一個式子。</p>
+    <p><b>步驟 2｜令它等於 0</b>：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup></mrow></semantics></math></span> 不會是 0，所以 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>v</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math></span>，得到 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span> 或 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mi>a</mi></mfrac></mstyle></mrow></semantics></math></span></p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mn>1</mn><mi>a</mi></mfrac></msqrt><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></msqrt></mrow></semantics></math></div></span>
+    <p><b>步驟 3｜二階導數判斷</b>（老師板書問的 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>f</mi><mi mathvariant="normal">/</mi><mi>d</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></semantics></math></span>）</p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>f</mi></mrow><mrow><mi>d</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>4</mn><mi>π</mi><mi>C</mi> <msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup><mrow><mo fence="true">(</mo><mn>2</mn><mo>−</mo><mn>10</mn><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup><msup><mi>v</mi><mn>4</mn></msup><mo fence="true">)</mo></mrow></mrow></semantics></math></div></span>
+    <ul>
+      <li>在 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub></mrow></semantics></math></span>（<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></semantics></math></span>）：括號＝2 − 10 + 4＝−4，<b>負的 → 極大值</b>（local maximum），也是最大值（global maximum）</li>
+      <li>在 v＝0：括號＝2，正的 → 極小值，而且 f(0)＝0</li>
+    </ul>
+    <p class="cmp">第 7 題一樣是「微分＝0 → 兩個解 → 看二階導數正負」，那題答案是 r＝1/Z。</p>
+  </div>
+
+  <div class="card">
+    <h3>P2 歸一化 f(v) <span class="stars">★★★</span></h3>
+    <div class="sig">normalize、歸一化、求 C → 全部機率加起來等於 1：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo> <mi>d</mi><mi>v</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></span></div>
+    <div class="goal">常數 C，答案會長得像 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>m</mi><mi mathvariant="normal">/</mi><mn>2</mn><mi>π</mi><mi>k</mi><mi>T</mi><msup><mo stretchy="false">)</mo><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></semantics></math></span></div>
+    <div class="fml"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>v</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><msqrt><mfrac><mi>π</mi><mi>a</mi></mfrac></msqrt></mstyle></mrow></semantics></math></span>（偶數次方，n＝1）</div>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mi>C</mi> <mn>4</mn><mi>π</mi><msup><mi>v</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>v</mi><mo>=</mo><mn>4</mn><mi>π</mi><mi>C</mi><mo>⋅</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><msqrt><mfrac><mi>π</mi><mi>a</mi></mfrac></msqrt></mrow></semantics></math></div></span>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mi>C</mi><msup><mrow><mo fence="true">(</mo><mfrac><mi>π</mi><mi>a</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></semantics></math></div></span>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mi>a</mi><mi>π</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mi>m</mi><mrow><mn>2</mn><mi>π</mi><mi>k</mi><mi>T</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></semantics></math></div></span>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></semantics></math></div></span>
+    <p class="cmp">第 3 題一樣是「積分＝1，代公式，解出 C」。</p>
+  </div>
+
+  <div class="card">
+    <h3>P3 平均速率 ⟨v⟩ <span class="stars">★★★</span></h3>
+    <div class="sig">mean speed、average、⟨v⟩ → <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mi>v</mi> <mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo> <mi>d</mi><mi>v</mi></mrow></semantics></math></span></div>
+    <div class="goal">一個速率的式子，答案會是 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>8</mn><mi>k</mi><mi>T</mi><mi mathvariant="normal">/</mi><mi>π</mi><mi>m</mi></mrow></msqrt></mrow></semantics></math></span></div>
+    <div class="fml"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>v</mi><mn>3</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow></semantics></math></span>（奇數次方，2n+1＝3，所以 n＝1）</div>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>=</mo><mn>4</mn><mi>π</mi><mi>C</mi><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>v</mi><mn>3</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>v</mi><mo>=</mo><mn>4</mn><mi>π</mi><mi>C</mi><mo>⋅</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></semantics></math></div></span>
+    <p>代入 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mi mathvariant="normal">/</mi><mi>π</mi><msup><mo stretchy="false">)</mo><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></semantics></math></span>：</p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mn>2</mn><msqrt><mrow><mi>π</mi><mi>a</mi></mrow></msqrt></mfrac><mo>=</mo><msqrt><mfrac><mrow><mn>8</mn><mi>k</mi><mi>T</mi></mrow><mrow><mi>π</mi><mi>m</mi></mrow></mfrac></msqrt></mrow></semantics></math></div></span>
+    <p class="cmp">第 6 題 ⟨r⟩ 一樣是「多乘一個 r（這裡是 v）再積分」。</p>
+  </div>
+
+  <div class="card">
+    <h3>P4 方均根速率 v<sub>rms</sub>，順便證 β＝1/kT <span class="stars">★★★</span></h3>
+    <div class="sig">root-mean-square、rms → 先算 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">⟩</mo></mrow></semantics></math></span>，最後開根號</div>
+    <div class="goal"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><msqrt><mrow><mn>3</mn><mi>k</mi><mi>T</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow></msqrt></mrow></semantics></math></span>，平均動能 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>E</mi><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow></semantics></math></span></div>
+    <div class="fml"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>v</mi><mn>4</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>v</mi><mo>=</mo><mfrac><mn>3</mn><mrow><mn>8</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><msqrt><mfrac><mi>π</mi><mi>a</mi></mfrac></msqrt></mstyle></mrow></semantics></math></span>（偶數次方，n＝2）</div>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">⟩</mo><mo>=</mo><mn>4</mn><mi>π</mi><mi>C</mi><mo>⋅</mo><mfrac><mn>3</mn><mrow><mn>8</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><msqrt><mfrac><mi>π</mi><mi>a</mi></mfrac></msqrt><mo>=</mo><mfrac><mn>3</mn><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></mrow></semantics></math></div></span>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><mn>3</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></msqrt><mo separator="true">,</mo><mspace width="2em"></mspace><mo stretchy="false">⟨</mo><mi>E</mi><mo stretchy="false">⟩</mo><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>m</mi><mo stretchy="false">⟨</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">⟩</mo><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>3</mn><mn>2</mn></mfrac></mstyle><mi>k</mi><mi>T</mi></mrow></semantics></math></div></span>
+    <p>如果題目用 β 寫（<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></semantics></math></span>），一樣的算法會得到 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>E</mi><mo stretchy="false">⟩</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>3</mn><mrow><mn>2</mn><mi>β</mi></mrow></mfrac></mstyle></mrow></semantics></math></span>，跟動力論的 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow></semantics></math></span> 對照，就得到 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mrow><mi>k</mi><mi>T</mi></mrow></mfrac></mstyle></mrow></semantics></math></span>。</p>
+    <p class="cmp">第 4 題 ⟨T⟩ 也是在算平均動能。</p>
+  </div>
+
+  <div class="card">
+    <h3>P6 N₂ 和 H₂ 在 300 K <span class="stars">★★★ 12/3 板書原題</span></h3>
+    <div class="sig">Estimate ⟨v⟩, v<sub>rms</sub> for N₂(g), H₂(g) at T = 300 K → 代三個速率公式</div>
+    <div class="goal">兩種氣體各三個速率（幾百到兩千 m/s），再說為什麼不一樣</div>
+    <div class="fml">用 R 和 M 比較好算（M 用 kg/mol）：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>3</mn><mi>R</mi><mi>T</mi></mrow><mi>M</mi></mfrac></mstyle></msqrt></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>8</mn><mi>R</mi><mi>T</mi></mrow><mrow><mi>π</mi><mi>M</mi></mrow></mfrac></mstyle></msqrt></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2</mn><mi>R</mi><mi>T</mi></mrow><mi>M</mi></mfrac></mstyle></msqrt></mrow></semantics></math></span></div>
+    <div class="tw">
+    <table>
+      <tbody><tr><th></th><th>M</th><th>v<sub>mp</sub></th><th>⟨v⟩</th><th>v<sub>rms</sub></th></tr>
+      <tr><td>N₂</td><td>0.028 kg/mol</td><td>422 m/s</td><td>476 m/s</td><td>517 m/s</td></tr>
+      <tr><td>H₂</td><td>0.002 kg/mol</td><td>1573 m/s</td><td>1775 m/s</td><td>1927 m/s</td></tr>
+    </tbody></table>
+    </div>
+    <p><b>沒有計算機的手算法</b></p>
+    <ol>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>R</mi><mi>T</mi><mo>=</mo><mn>3</mn><mo>×</mo><mn>8.314</mn><mo>×</mo><mn>300</mn><mo>≈</mo><mn>7480</mn></mrow></semantics></math></span></li>
+      <li>N₂：7480 ÷ 0.028 ≈ 267,000。500² = 250,000，所以 v<sub>rms</sub> 比 500 多一點，約 517 m/s</li>
+      <li>H₂：7480 ÷ 0.002 ≈ 3,740,000。1900² ≈ 3,610,000，所以 v<sub>rms</sub> 約 1930 m/s</li>
+      <li>另外兩個直接乘：⟨v⟩ ≈ 0.92 × v<sub>rms</sub>，v<sub>mp</sub> ≈ 0.82 × v<sub>rms</sub></li>
+    </ol>
+    <p><b>為什麼不一樣</b>：溫度一樣 → 平均動能一樣（<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow></semantics></math></span>）。H₂ 比 N₂ 輕 14 倍，速率就快 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>14</mn></msqrt><mo>≈</mo><mn>3.7</mn></mrow></semantics></math></span> 倍；曲線也比較矮、比較寬（看 12/3 那張圖）。</p>
+    <p class="cmp">第 6、7 題比較 He⁺ 和 H，差在 Z；這裡差在質量 m。</p>
+  </div>
+
+  <div class="card">
+    <h3>P1 證高斯積分 <span class="stars">★★</span></h3>
+    <div class="sig">試證、prove、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>x</mi><mo lspace="0em" rspace="0em">⋯</mo></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi></mrow></semantics></math></span> → 奇數次方用代換，偶數次方用分部積分</div>
+    <p><b>奇數次方</b>：令 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></semantics></math></span>，<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi> <mi>d</mi><mi>x</mi></mrow></semantics></math></span>，就變回期中第 1 題那條：</p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>u</mi><mi>n</mi></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi>u</mi></mrow></msup><mi>d</mi><mi>u</mi></mrow></semantics></math></div></span>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><msup><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><mrow><mn>2</mn><msup><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></mfrac></mrow></semantics></math></div></span>
+    <p><b>偶數次方</b>：記 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi></mrow></semantics></math></span>。分部積分取 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mi>x</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi></mrow></semantics></math></span>（所以 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></semantics></math></span>）：</p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mo>=</mo><munder><munder><msubsup><mrow><mo fence="true">[</mo><mo>−</mo><mfrac><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mo fence="true">]</mo></mrow><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mo stretchy="true">⏟</mo></munder><mrow><mo>=</mo> <mn>0</mn></mrow></munder><mo>+</mo><mfrac><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac> <msub><mi>I</mi><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub></mrow></semantics></math></div></span>
+    <p>一路往下乘，乘到 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mrow><mi>π</mi><mi mathvariant="normal">/</mi><mi>a</mi></mrow></msqrt></mrow></semantics></math></span>：</p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">!</mo><mo stretchy="false">!</mo></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>a</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mfrac><mi>π</mi><mi>a</mi></mfrac></msqrt></mrow></semantics></math></div></span>
+    <p style="font-size:.9rem;color:var(--muted)"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mrow><mi>π</mi><mi mathvariant="normal">/</mi><mi>a</mi></mrow></msqrt></mrow></semantics></math></span> 要用極座標才證得出來，認得就好。</p>
+    <p class="cmp">第 1 題也是用分部積分，每做一次次方就降一階。</p>
+  </div>
+
+  <div class="card">
+    <h3>P7 推導 Boltzmann 分布 <span class="stars">★★ 11/19→11/26 板書主線</span></h3>
+    <div class="sig">Derive Boltzmann's distribution、Lagrange → 在兩個限制下讓 ln W 最大</div>
+    <div class="goal">推到 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup><mi mathvariant="normal">/</mi><mi>q</mi></mrow></semantics></math></span></div>
+    <ol>
+      <li>微觀狀態數 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>N</mi><mo stretchy="false">!</mo></mrow><mrow><msub><mo>∏</mo><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub><mo stretchy="false">!</mo></mrow></mfrac></mstyle></mrow></semantics></math></span>。用 Stirling 近似 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mi>x</mi><mo stretchy="false">!</mo><mo>≈</mo><mi>x</mi><mi>ln</mi><mo>⁡</mo><mi>x</mi><mo>−</mo><mi>x</mi></mrow></semantics></math></span>，得到 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mi>W</mi><mo>≈</mo><mi>N</mi><mi>ln</mi><mo>⁡</mo><mi>N</mi><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub><mi>ln</mi><mo>⁡</mo><msub><mi>N</mi><mi>i</mi></msub></mrow></semantics></math></span></li>
+      <li>Lagrange 乘數（α 管粒子數、β 管能量）：先寫出
+        <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mi>W</mi><mo>−</mo><mi>α</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>N</mi><mi>j</mi></msub><mo>−</mo><mi>N</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow></semantics></math></div></span>
+        <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mspace width="2em"></mspace><mo>−</mo><mi>β</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>N</mi><mi>j</mi></msub><msub><mi>E</mi><mi>j</mi></msub><mo>−</mo><mi>E</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow></semantics></math></div></span>
+        再令 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="normal">Φ</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>N</mi><mi>i</mi></msub></mrow></mfrac></mstyle><mo>=</mo><mn>0</mn></mrow></semantics></math></span>（每個能階 i 都成立）</li>
+      <li>微分完（N 也當成 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>N</mi><mi>j</mi></msub></mrow></semantics></math></span> 一起微）：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>N</mi><mi>i</mi></msub><mi>N</mi></mfrac></mstyle><mo>−</mo><mi>α</mi><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span>，所以 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><msub><mi>N</mi><mi>i</mi></msub><mi>N</mi></mfrac></mstyle><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup></mrow></semantics></math></span></li>
+      <li>機率加起來＝1：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi></mrow></msup><msub><mo>∑</mo><mi>i</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup><mo>=</mo><mn>1</mn></mrow></semantics></math></span>，所以 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>α</mi></mrow></msup><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mi>q</mi></mfrac></mstyle></mrow></semantics></math></span>
+        <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>N</mi><mi>i</mi></msub><mi>N</mi></mfrac><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup><mi>q</mi></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mi>q</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup></mrow></semantics></math></div></span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>P8 量子 <span class="stars">★★ 12/10 複習</span></h3>
+    <p><b>(a) 從含時間的方程推到不含時間的</b>：設 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo> <msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>E</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">ℏ</mi></mrow></msup></mrow></semantics></math></span>，代進 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover><mi mathvariant="normal">Ψ</mi><mo>=</mo><mi>i</mi><mi mathvariant="normal">ℏ</mi> <mi mathvariant="normal">∂</mi><mi mathvariant="normal">Ψ</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></semantics></math></span></p>
+    <ul>
+      <li>右邊：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi mathvariant="normal">ℏ</mi><mo>⋅</mo><mrow><mo fence="true">(</mo><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>i</mi><mi>E</mi></mrow><mi mathvariant="normal">ℏ</mi></mfrac></mstyle><mo fence="true">)</mo></mrow><mi>ψ</mi> <msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>E</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">ℏ</mi></mrow></msup><mo>=</mo><mi>E</mi><mi>ψ</mi> <msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>E</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">ℏ</mi></mrow></msup></mrow></semantics></math></span>（因為 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>⋅</mo><mo stretchy="false">(</mo><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow></semantics></math></span>）</li>
+      <li>左邊：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover></mrow></semantics></math></span> 只對位置作用，所以是 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mover accent="true"><mi>H</mi><mo>^</mo></mover><mi>ψ</mi><mo stretchy="false">)</mo> <msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>E</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">ℏ</mi></mrow></msup></mrow></semantics></math></span></li>
+      <li>兩邊消掉 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>E</mi><mi>t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">ℏ</mi></mrow></msup></mrow></semantics></math></span>：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover><mi>ψ</mi><mo>=</mo><mi>E</mi><mi>ψ</mi></mrow></semantics></math></span></li>
+    </ul>
+    <p><b>(b) 動能算符</b>：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>T</mi><mo>^</mo></mover><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mover accent="true"><mi>p</mi><mo>^</mo></mover><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>i</mi><mi mathvariant="normal">ℏ</mi><mi mathvariant="normal">∇</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mstyle><mo>=</mo><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi mathvariant="normal">ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mstyle><msup><mi mathvariant="normal">∇</mi><mn>2</mn></msup></mrow></semantics></math></span>（因為 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow></semantics></math></span>）</p>
+    <details>
+      <summary>如果出跟期中一樣的類氫題（只放答案對照）</summary>
+      <ul>
+        <li>類氫 1s，原子單位：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi>Z</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msqrt><mrow><msup><mi>Z</mi><mn>3</mn></msup><mi mathvariant="normal">/</mi><mi>π</mi></mrow></msqrt></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi>Z</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>V</mi><mo stretchy="false">⟩</mo><mo>=</mo><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>r</mi><mo stretchy="false">⟩</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>3</mn><mrow><mn>2</mn><mi>Z</mi></mrow></mfrac></mstyle></mrow></semantics></math></span>、最可能位置 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mi>Z</mi></mfrac></mstyle></mrow></semantics></math></span></li>
+        <li>He⁺（Z＝2）的電子比 H 靠近原子核：核電荷大，拉得比較近</li>
+        <li>一維箱中粒子：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mo>=</mo><msqrt><mfrac><mn>2</mn><mi>L</mi></mfrac></msqrt><mi>sin</mi><mo>⁡</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>n</mi><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>x</mi><mo stretchy="false">⟩</mo><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>L</mi><mn>2</mn></mfrac></mstyle></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>p</mi><mo stretchy="false">⟩</mo><mo>=</mo><mn>0</mn></mrow></semantics></math></span></li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>P9 熱力學的偏微分 <span class="stars">★</span></h3>
+    <p><b>(a) 從 q 算 U</b>：因為 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi mathvariant="normal">∂</mi><mrow><mi mathvariant="normal">∂</mi><mi>β</mi></mrow></mfrac></mstyle><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup><mo>=</mo><mo>−</mo><msub><mi>E</mi><mi>i</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup></mrow></semantics></math></span>，</p>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo>−</mo><mi>U</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>N</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mo>−</mo><mfrac><mi>N</mi><mi>q</mi></mfrac><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>q</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>β</mi></mrow></mfrac></mrow></semantics></math></div></span>
+    <span><div class="mdisp"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mo>−</mo><mi>N</mi><msub><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>ln</mi><mo>⁡</mo><mi>q</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>β</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mi>V</mi></msub></mrow></semantics></math></div></span>
+    <p><b>(b) 從 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>T</mi><mi>d</mi><mi>S</mi><mo>−</mo><mi>P</mi><mi>d</mi><mi>V</mi></mrow></semantics></math></span> 推另外三個</b>（用乘法律：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>P</mi><mi>V</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mi>d</mi><mi>V</mi><mo>+</mo><mi>V</mi><mi>d</mi><mi>P</mi></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>T</mi><mi>S</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi><mi>d</mi><mi>S</mi><mo>+</mo><mi>S</mi><mi>d</mi><mi>T</mi></mrow></semantics></math></span>）</p>
+    <ul>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>U</mi><mo>+</mo><mi>P</mi><mi>V</mi></mrow></semantics></math></span> → <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>H</mi><mo>=</mo><mi>T</mi><mi>d</mi><mi>S</mi><mo>+</mo><mi>V</mi><mi>d</mi><mi>P</mi></mrow></semantics></math></span></li>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>U</mi><mo>−</mo><mi>T</mi><mi>S</mi></mrow></semantics></math></span> → <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mo>−</mo><mi>S</mi><mi>d</mi><mi>T</mi><mo>−</mo><mi>P</mi><mi>d</mi><mi>V</mi></mrow></semantics></math></span></li>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>H</mi><mo>−</mo><mi>T</mi><mi>S</mi></mrow></semantics></math></span> → <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>G</mi><mo>=</mo><mo>−</mo><mi>S</mi><mi>d</mi><mi>T</mi><mo>+</mo><mi>V</mi><mi>d</mi><mi>P</mi></mrow></semantics></math></span></li>
+    </ul>
+    <p style="font-size:.9rem;color:var(--muted)">(b) 是延伸的：板書只寫了 H、G、A 的定義和 dU＝TdS − PdV。</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>小測驗：只選招式，不用算</h2>
+  <div class="card">
+    <details><summary>1. 題目寫「Locate the most probable speed」，第一步做什麼？</summary>令 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>f</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>v</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span>，解出 v。</details>
+    <details><summary>2.「Normalize f(v)」要列哪個式子？</summary><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo> <mi>d</mi><mi>v</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></span>，解出 C。</details>
+    <details><summary>3.「Find the mean speed ⟨v⟩」要積什麼？</summary><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mi>v</mi> <mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo> <mi>d</mi><mi>v</mi></mrow></semantics></math></span>，也就是多乘一個 v。</details>
+    <details><summary>4.「root-mean-square speed」怎麼算？</summary>先算 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">⟩</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>v</mi><mn>2</mn></msup><mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo> <mi>d</mi><mi>v</mi></mrow></semantics></math></span>，最後開根號。</details>
+    <details><summary>5. 找到 df/dv = 0 的點之後，怎麼判斷是極大還是極小？</summary>代進二階導數：負的＝極大，正的＝極小。</details>
+    <details><summary>6. <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>v</mi><mn>3</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>v</mi></mrow></semantics></math></span> 用哪一條公式？</summary>奇數次方那條，2n+1＝3，所以 n＝1：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>1</mn><mo stretchy="false">!</mo></mrow><mrow><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow></semantics></math></span>。</details>
+    <details><summary>7. 同樣溫度，H₂ 為什麼比 N₂ 快？</summary>平均動能都是 <span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>k</mi><mi>T</mi></mrow></semantics></math></span>，H₂ 質量比較小，速率就比較大。</details>
+  </div>
+</section>
+
+<section id="card">
+  <div class="final">
+    <h2>考前一分鐘公式卡</h2>
+    <ul>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>m</mi><mrow><mn>2</mn><mi>k</mi><mi>T</mi></mrow></mfrac></mstyle></mrow></semantics></math></span>，<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>C</mi><mo>⋅</mo><mn>4</mn><mi>π</mi><msup><mi>v</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></msup></mrow></semantics></math></span>，<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msup><mrow><mo fence="true">(</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>a</mi><mi>π</mi></mfrac></mstyle><mo fence="true">)</mo></mrow><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></semantics></math></span></li>
+      <li>奇數：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>x</mi><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><mrow><mn>2</mn><msup><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></mfrac></mstyle></mrow></semantics></math></span>；偶數：<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">!</mo><mo stretchy="false">!</mo></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>a</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>π</mi><mi>a</mi></mfrac></mstyle></msqrt></mrow></semantics></math></span></li>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></mstyle></msqrt></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>v</mi><mo stretchy="false">⟩</mo><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>8</mn><mi>k</mi><mi>T</mi></mrow><mrow><mi>π</mi><mi>m</mi></mrow></mfrac></mstyle></msqrt></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>3</mn><mi>k</mi><mi>T</mi></mrow><mi>m</mi></mfrac></mstyle></msqrt></mrow></semantics></math></span></li>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup><mi>q</mi></mfrac></mstyle></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>β</mi><msub><mi>E</mi><mi>i</mi></msub></mrow></msup></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mrow><mi>k</mi><mi>T</mi></mrow></mfrac></mstyle></mrow></semantics></math></span></li>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><mi>U</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>N</mi><msub><mrow><mo fence="true">(</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>ln</mi><mo>⁡</mo><mi>q</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>β</mi></mrow></mfrac></mstyle><mo fence="true">)</mo></mrow><mi>V</mi></msub></mrow></semantics></math></span>、<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>U</mi><mo>−</mo><mi>U</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mi>T</mi></mfrac></mstyle><mo>+</mo><mi>N</mi><mi>k</mi><mi>ln</mi><mo>⁡</mo><mi>q</mi></mrow></semantics></math></span></li>
+      <li><span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>T</mi><mi>d</mi><mi>S</mi><mo>−</mo><mi>P</mi><mi>d</mi><mi>V</mi></mrow></semantics></math></span>；<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>H</mi><mo>^</mo></mover><mo>=</mo><mover accent="true"><mi>T</mi><mo>^</mo></mover><mo>+</mo><mover accent="true"><mi>V</mi><mo>^</mo></mover></mrow></semantics></math></span>；<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>T</mi><mo>^</mo></mover><mo>=</mo><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><msup><mi mathvariant="normal">ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mstyle><msup><mi mathvariant="normal">∇</mi><mn>2</mn></msup></mrow></semantics></math></span>；<span><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mo>−</mo><mi>i</mi><mi mathvariant="normal">ℏ</mi><mi mathvariant="normal">∇</mi></mrow></semantics></math></span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>根據 11/19、11/26、12/3、12/10 板書與 2025 期中考古題整理；「預測」不是老師公布的範圍。</footer>
+</main>
+
+
+</body></html>
