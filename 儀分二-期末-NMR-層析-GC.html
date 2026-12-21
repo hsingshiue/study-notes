@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>儀器分析（二）期末 — NMR · 層析 · GC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400&family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --bg:#1C1F30; --blue:#90C8D0; --blue-lo:rgba(144,200,208,0.18);
+  --blue-dim:rgba(144,200,208,0.55); --rose:#D9A0B8;
+  --rose-lo:rgba(217,160,184,0.14); --gold:#C4A882;
+  --green:#6ECBA8; --green-lo:rgba(110,203,168,0.1);
+  --purple:#B09EE0; --purple-lo:rgba(176,158,224,0.1);
+  --amber:#E5B574;
+  --text:#EAE8F2; --text-mid:rgba(220,218,236,0.75);
+  --text-dim:rgba(220,218,236,0.4); --glass:rgba(255,255,255,0.055);
+  --border:rgba(255,255,255,0.08); --border-lo:rgba(255,255,255,0.05);
+}
+html { scroll-behavior:smooth; }
+body { min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:"Noto Serif TC",serif; font-size:16px; line-height:1.9; }
+body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 8% 35%, rgba(100,185,200,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 92% 65%, rgba(155,130,210,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 35% at 50% 100%, rgba(80,100,160,0.09) 0%, transparent 55%),
+    linear-gradient(155deg,#181B2A 0%,#1E2238 55%,#1B1F32 100%); }
+
+#back-btn { position:fixed; top:18px; left:18px; z-index:999;
+  display:flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,0.07); backdrop-filter:blur(14px);
+  border:1px solid var(--border); border-radius:20px;
+  padding:7px 16px 7px 11px; font-size:14px; font-weight:300;
+  letter-spacing:0.05em; color:var(--blue-dim); text-decoration:none;
+  font-family:"Noto Serif TC",serif; transition:background .2s,color .2s; }
+#back-btn:hover { background:rgba(144,200,208,0.12); color:var(--blue); }
+
+.layout { position:relative; z-index:1; display:grid;
+  grid-template-columns:200px 1fr; grid-template-areas:"toc main";
+  max-width:1180px; margin:0 auto; padding:0 0 0 1rem; gap:1.5rem; }
+.toc { grid-area:toc; position:sticky; top:2rem; align-self:start;
+  padding-top:5.5rem; padding-bottom:3rem; max-height:100vh; overflow-y:auto; }
+.toc-label { font-size:0.58rem; letter-spacing:0.35em; font-weight:200;
+  color:var(--text-dim); margin-bottom:1rem; }
+.toc-list { list-style:none; display:flex; flex-direction:column; gap:0.15rem; }
+.toc-list a { display:block; font-size:0.78rem; font-weight:200; line-height:1.5;
+  color:var(--text-dim); text-decoration:none; padding:0.25rem 0.6rem;
+  border-left:2px solid transparent; border-radius:0 4px 4px 0;
+  transition:color .2s,border-color .2s,background .2s; }
+.toc-list a:hover,.toc-list a.active { color:var(--blue);
+  border-left-color:var(--blue); background:rgba(144,200,208,0.06); }
+.toc-list a.exam-link:hover,.toc-list a.exam-link.active { color:var(--purple);
+  border-left-color:var(--purple); background:rgba(176,158,224,0.06); }
+.toc-list a.hot-link { color:var(--rose); font-weight:400;
+  background:rgba(217,160,184,0.08); border-left-color:rgba(217,160,184,0.4); }
+.toc-list a.hot-link::before { content:""; display:inline-block;
+  width:5px; height:5px; border-radius:50%;
+  background:var(--rose); margin-right:8px;
+  vertical-align:middle; box-shadow:0 0 6px rgba(217,160,184,0.6); }
+.toc-list a.hot-link:hover,.toc-list a.hot-link.active { color:#F2C4D2;
+  border-left-color:var(--rose); background:rgba(217,160,184,0.18); }
+.toc-divider { height:1px; margin:0.6rem 0.6rem;
+  background:linear-gradient(90deg,rgba(255,255,255,0.08),transparent); }
+
+main { grid-area:main; padding:5rem 2rem 7rem; max-width:780px; }
+
+.page-header { margin-bottom:3rem; padding-bottom:2rem; border-bottom:1px solid var(--border-lo); }
+.page-header h1 { font-size:2rem; font-weight:300; letter-spacing:0.1em; margin-bottom:0.3rem; }
+.page-header .meta { font-family:"Cormorant Garamond",serif; font-style:italic;
+  font-size:0.85rem; color:var(--text-dim); letter-spacing:0.1em; }
+.page-header .scope { display:inline-block; margin-top:1rem;
+  padding:0.3rem 0.95rem; border-radius:18px;
+  background:rgba(217,160,184,0.13); border:1px solid rgba(217,160,184,0.3);
+  color:var(--rose); font-size:0.78rem; font-weight:400; letter-spacing:0.08em; }
+
+.section-heading { display:flex; align-items:center; gap:0.6rem;
+  margin:3rem 0 1.4rem; scroll-margin-top:2rem; }
+.section-heading .num { font-family:"Cormorant Garamond",serif; font-style:italic;
+  font-size:1.25rem; flex-shrink:0; letter-spacing:0.04em; }
+.section-heading .label { font-size:0.98rem; font-weight:400; letter-spacing:0.06em; }
+.section-heading .rule { flex:1; height:1px; }
+.sh-blue .num { color:rgba(144,200,208,0.65); } .sh-blue .label { color:var(--blue); }
+.sh-blue .rule { background:linear-gradient(90deg,rgba(144,200,208,0.3),transparent); }
+.sh-rose .num { color:rgba(217,160,184,0.65); } .sh-rose .label { color:var(--rose); }
+.sh-rose .rule { background:linear-gradient(90deg,rgba(217,160,184,0.3),transparent); }
+.sh-amber .num { color:rgba(229,181,116,0.65); } .sh-amber .label { color:var(--amber); }
+.sh-amber .rule { background:linear-gradient(90deg,rgba(229,181,116,0.3),transparent); }
+
+h3 { font-size:0.95rem; font-weight:400; color:var(--blue-dim);
+  border-left:2px solid rgba(144,200,208,0.35); padding-left:10px;
+  margin:1.4rem 0 0.6rem; }
+h4 { font-size:0.88rem; font-weight:400; color:var(--rose);
+  margin:1rem 0 0.4rem; letter-spacing:0.04em; }
+
+.term { background:var(--glass); border:1px solid var(--border-lo);
+  border-left:3px solid rgba(144,200,208,0.38); border-radius:8px;
+  padding:10px 16px; margin:0.55rem 0; color:var(--text-mid); font-size:0.92rem; }
+.term:nth-child(even) { border-left-color:rgba(217,160,184,0.4); }
+.term b { color:var(--text); font-weight:400; }
+.term .en { color:var(--rose); font-style:italic; font-family:"Cormorant Garamond",serif; }
+
+.tip { background:var(--green-lo); border-left:3px solid rgba(110,203,168,0.45);
+  border-radius:8px; padding:10px 16px; margin:0.55rem 0;
+  color:rgba(185,235,215,0.85); font-size:0.9rem; }
+.tip b { color:var(--green); font-weight:400; }
+
+.callout { background:rgba(217,160,184,0.08); border:1px solid rgba(217,160,184,0.22);
+  border-radius:10px; padding:12px 18px; margin:0.8rem 0;
+  color:rgba(235,205,218,0.9); font-size:0.92rem;
+  display:flex; gap:0.8rem; align-items:flex-start; }
+.callout::before { content:"★"; color:var(--rose); opacity:0.8; flex-shrink:0; margin-top:1px; }
+
+.reaction-box { background:rgba(144,200,208,0.05);
+  border:1px solid rgba(144,200,208,0.16); border-radius:10px;
+  padding:14px 18px; margin:0.8rem 0; color:var(--text-mid); font-size:0.91rem; }
+.reaction-box b { color:var(--text); font-weight:400; }
+
+.exam-box { background:var(--purple-lo); border:1px solid rgba(176,158,224,0.2);
+  border-radius:10px; padding:16px 18px; margin:1rem 0; font-size:0.91rem; }
+.exam-box .exam-title { font-size:0.92rem; font-weight:400; color:var(--purple);
+  margin-bottom:0.6rem; display:flex; align-items:center; gap:0.5rem; }
+.exam-box .exam-title::before { content:"◆"; font-size:0.6rem; opacity:0.7; }
+.exam-box .key { margin-top:0.8rem; padding-top:0.8rem;
+  border-top:1px solid rgba(176,158,224,0.15);
+  color:rgba(210,200,240,0.85); font-size:0.88rem; }
+
+.flash { background:rgba(229,181,116,0.1); border-left:3px solid var(--amber);
+  border-radius:6px; padding:12px 18px; margin:1rem 0;
+  color:var(--text-mid); font-size:0.93rem; line-height:1.8; }
+.flash::before { content:"⚡ 30 秒速記"; display:block; color:var(--amber);
+  font-size:0.75rem; font-weight:400; letter-spacing:0.12em; margin-bottom:0.5rem; }
+.flash b { color:var(--text); font-weight:500; }
+.flash .key { background:rgba(229,181,116,0.2); padding:1px 8px; border-radius:4px;
+  color:var(--amber); font-weight:500; }
+
+.hl { background:rgba(144,200,208,0.15); color:var(--blue);
+  padding:1px 7px; border-radius:4px; font-size:0.88em; }
+.hl-rose { background:rgba(217,160,184,0.15); color:var(--rose);
+  padding:1px 7px; border-radius:4px; font-size:0.88em; }
+.hl-gold { background:rgba(196,168,130,0.15); color:var(--gold);
+  padding:1px 7px; border-radius:4px; font-size:0.88em; }
+.hl-green { background:rgba(110,203,168,0.15); color:var(--green);
+  padding:1px 7px; border-radius:4px; font-size:0.88em; }
+
+table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.88rem; }
+th { background:rgba(144,200,208,0.1); color:var(--blue); font-weight:400;
+  padding:9px 14px; text-align:left; border-bottom:1px solid rgba(144,200,208,0.2);
+  letter-spacing:0.04em; }
+td { border:1px solid var(--border-lo); padding:9px 14px;
+  background:rgba(255,255,255,0.025); color:var(--text-mid); vertical-align:top; }
+
+ul { margin-left:1.3rem; }
+li { margin:0.3rem 0; color:var(--text-mid); font-size:0.92rem; }
+p { color:var(--text-mid); margin:0.5rem 0; font-size:0.92rem; }
+
+.svg-wrap { background:rgba(255,255,255,0.03); border:1px solid var(--border-lo);
+  border-radius:10px; padding:14px; margin:0.9rem 0; overflow-x:auto; text-align:center; }
+.svg-wrap svg { max-width:100%; height:auto; }
+.svg-wrap img { max-width:70%; height:auto; display:block; margin:0 auto; }
+.svg-caption { font-size:0.85rem; color:rgba(220,218,236,0.55); margin-top:10px;
+  font-family:"Cormorant Garamond",serif; font-style:italic; letter-spacing:0.05em; }
+
+details.fig-fold { background:rgba(255,255,255,0.03); border:1px solid var(--border-lo);
+  border-radius:10px; margin:0.9rem 0; overflow:hidden; }
+details.fig-fold > summary { list-style:none; cursor:pointer;
+  padding:10px 16px; color:var(--blue-dim); font-size:0.88rem;
+  display:flex; align-items:center; gap:0.5rem;
+  background:rgba(144,200,208,0.04); border-bottom:1px solid transparent;
+  transition:background .2s; user-select:none; }
+details.fig-fold > summary::-webkit-details-marker { display:none; }
+details.fig-fold > summary::before { content:"▸"; color:var(--blue);
+  font-size:0.75rem; transition:transform .2s; flex-shrink:0; }
+details.fig-fold[open] > summary::before { transform:rotate(90deg); }
+details.fig-fold[open] > summary { border-bottom-color:var(--border-lo);
+  background:rgba(144,200,208,0.07); }
+details.fig-fold > summary:hover { background:rgba(144,200,208,0.1); }
+details.fig-fold .fig-body { padding:14px; text-align:center; }
+details.fig-fold .fig-body img { max-width:70%; height:auto; display:block; margin:0 auto; }
+details.fig-fold .fig-body img.wide { max-width:100%; border-radius:6px; }
+
+.formula { font-family:"Cormorant Garamond",serif; font-style:italic;
+  color:var(--blue); letter-spacing:0.04em; }
+
+.exam-tag { display:inline-block; font-size:0.7rem; vertical-align:middle;
+  background:rgba(229,181,116,0.2); color:var(--amber);
+  padding:1px 9px; border-radius:10px;
+  border:1px solid rgba(229,181,116,0.45);
+  letter-spacing:0.08em; margin-left:0.6rem; font-weight:400; }
+
+.step-row { display:flex; gap:0.7rem; margin:0.6rem 0; align-items:flex-start; }
+.step-row .n { flex-shrink:0; width:1.7rem; height:1.7rem;
+  background:rgba(110,203,168,0.15); color:var(--green);
+  border:1px solid rgba(110,203,168,0.3); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Cormorant Garamond",serif; font-style:italic;
+  font-size:0.92rem; }
+.step-row .body { color:var(--text-mid); font-size:0.92rem; flex:1; }
+
+.compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:0.8rem 0; }
+@media(max-width:620px){ .compare-grid{ grid-template-columns:1fr; } }
+.compare-box { background:rgba(255,255,255,0.03); border:1px solid var(--border-lo);
+  border-radius:10px; padding:14px 18px; }
+.compare-box.pos { border-left:3px solid rgba(110,203,168,0.5); }
+.compare-box.neg { border-left:3px solid rgba(217,160,184,0.5); }
+.compare-box h4 { margin:0 0 0.6rem; font-size:0.9rem; }
+.compare-box.pos h4 { color:var(--green); }
+.compare-box.neg h4 { color:var(--rose); }
+.compare-box ul { margin-left:1rem; }
+
+.src-note { font-size:0.72rem; color:var(--text-dim); font-family:"Cormorant Garamond",serif;
+  font-style:italic; letter-spacing:0.06em; margin-top:0.2rem; }
+
+@media(max-width:780px) {
+  .layout { grid-template-columns:1fr; grid-template-areas:"main"; padding:0 1.2rem; }
+  .toc { display:none; }
+  main { padding-top:4.5rem; padding-left:0.5rem; padding-right:0.5rem; }
+}
+
+.tb { display:inline-block; font-size:0.7rem; vertical-align:middle; background:rgba(229,181,116,0.16);
+  color:var(--amber); padding:1px 9px; border-radius:10px; border:1px solid rgba(229,181,116,0.4);
+  letter-spacing:0.06em; margin-left:0.4rem; font-weight:400; white-space:nowrap; }
+.must { display:inline-block; font-size:0.7rem; vertical-align:middle; background:rgba(217,160,184,0.18);
+  color:var(--rose); padding:1px 9px; border-radius:10px; border:1px solid rgba(217,160,184,0.45);
+  letter-spacing:0.06em; margin-left:0.4rem; font-weight:400; white-space:nowrap; }
+.mols { display:flex; flex-wrap:wrap; gap:1.2rem 2rem; justify-content:center; align-items:flex-end; }
+.mols figure { text-align:center; }
+.mols figcaption { font-size:0.8rem; color:var(--text-dim); margin-top:4px; }
+.eq { font-family:"Cormorant Garamond","Noto Serif TC",serif; font-style:italic; color:var(--blue);
+  font-size:1.12rem; letter-spacing:0.03em; text-align:center; margin:0.5rem 0; line-height:2; }
+.eq .no { font-style:normal; font-size:0.72rem; color:var(--text-dim); margin-left:0.8rem; font-family:"Noto Serif TC",serif; }
+.frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; margin:0 0.15em; }
+.frac > span:first-child { border-bottom:1px solid currentColor; padding:0 0.3em; }
+.frac > span:last-child { padding:0 0.3em; }
+.q-en { font-family:"Cormorant Garamond",serif; font-style:italic; color:rgba(225,215,245,0.95); font-size:1.02rem; line-height:1.6; }
+.q-zh { color:var(--text-dim); font-size:0.84rem; margin-top:0.2rem; }
+details.ans { margin-top:0.7rem; border-top:1px solid rgba(176,158,224,0.15); padding-top:0.6rem; }
+details.ans > summary { cursor:pointer; color:var(--purple); font-size:0.86rem; list-style:none; user-select:none; }
+details.ans > summary::-webkit-details-marker { display:none; }
+details.ans > summary::before { content:"▸ "; }
+details.ans[open] > summary::before { content:"▾ "; }
+details.ans .body { margin-top:0.5rem; color:rgba(215,208,240,0.9); font-size:0.9rem; }
+details.ans .body p, details.ans .body li { color:rgba(215,208,240,0.9); }
+.map-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.8rem; margin:1rem 0; }
+@media(max-width:780px){ .map-grid{ grid-template-columns:1fr; } }
+.map-box { background:rgba(255,255,255,0.03); border:1px solid var(--border-lo); border-radius:10px; padding:12px 14px; }
+.map-box h4 { margin:0 0 0.4rem; color:var(--blue); }
+.map-box li { font-size:0.84rem; }
+.map-box a { color:var(--text-mid); text-decoration:none; border-bottom:1px dotted rgba(144,200,208,0.4); }
+.map-box a:hover { color:var(--blue); }
+td.c, th.c { text-align:center; }
+main { min-width:0; }
+.mols figure { max-width:100%; }
+@media(max-width:780px) {
+  table { display:block; overflow-x:auto; }
+  .eq { overflow-x:auto; font-size:1rem; white-space:nowrap; }
+  .section-heading { flex-wrap:wrap; }
+  .section-heading .rule { display:none; }
+  .q-en { font-size:0.98rem; }
+}
+</style>
+</head>
+<body>
+<a href="index.html" id="back-btn">← 返回</a>
+
+<div class="layout">
+
+<nav class="toc">
+  <div class="toc-label">目　錄</div>
+  <ul class="toc-list">
+    <li><a href="#map" class="hot-link">考試地圖</a></li>
+    <div class="toc-divider"></div>
+    <li><a href="#n1">19-1 α／β 與 ΔE</a></li>
+    <li><a href="#n2">19-2 B₀、B_in、B_eff</a></li>
+    <li><a href="#n3">19-3 Chemical equivalence</a></li>
+    <li><a href="#n4">19-4 Chemical shift δ</a></li>
+    <li><a href="#n5" class="hot-link">19-5 官能基 ppm 表</a></li>
+    <li><a href="#n6">19-6 n+1 rule</a></li>
+    <li><a href="#n7" class="hot-link">19-7 Splitting tree</a></li>
+    <li><a href="#n8">19-8 NMR 磁鐵構造</a></li>
+    <div class="toc-divider"></div>
+    <li><a href="#c1">26-1 K、k、α</a></li>
+    <li><a href="#c2" class="hot-link">26-2 N 與 H</a></li>
+    <div class="toc-divider"></div>
+    <li><a href="#g1">27-1 GC 構造</a></li>
+    <li><a href="#g2" class="hot-link">27-2 Detector</a></li>
+    <li><a href="#g3" class="hot-link">27-3 量氫氣那題</a></li>
+    <li><a href="#g4" class="hot-link">27-4 Column · Table 27-2</a></li>
+    <li><a href="#g5">27-5 Stationary phase</a></li>
+    <div class="toc-divider"></div>
+    <li><a href="#p19" class="exam-link">課本題 Ch 19</a></li>
+    <li><a href="#p27" class="exam-link">課本題 Ch 27</a></li>
+    <li><a href="#vocab" class="exam-link">英文名詞</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<div class="page-header">
+  <h1>儀器分析（二）期末</h1>
+  <div class="meta">Ch 19 NMR · Ch 26 Chromatographic Separations · Ch 27 Gas Chromatography</div>
+  <div class="scope">12/28（一）12:40 中正堂｜只考 Ch 19、26、27，Raman 不考</div>
+</div>
+
+<p>範圍依老師 12/21 上課親口說的為準。上課沒講、從課本補的地方標 <span class="tb">課本補充</span>；老師說「一定會考」的標 <span class="must">老師說會考</span>。</p>
+<p>題目全英文，題型有單選、多選、問答、申論。</p>
+
+<!-- ════════════ 考試地圖 ════════════ -->
+<div id="map" class="section-heading sh-rose">
+  <span class="num">Map</span>
+  <span class="label">考試地圖 · 老師 12/21 複習時點名的項目</span>
+  <span class="rule"></span>
+</div>
+
+<div class="map-grid">
+  <div class="map-box">
+    <h4>Ch 19 NMR</h4>
+    <ul>
+      <li><a href="#n1">α／β state 怎麼跳、ΔE 跟什麼有關</a></li>
+      <li><a href="#n2">B₀、B_in、B_eff 三個定義</a></li>
+      <li><a href="#n3">Chemical equivalence（會考一題畫結構）</a></li>
+      <li><a href="#n4">Chemical shift 單位與定義；60 vs 300 MHz</a></li>
+      <li><a href="#n5">官能基 ppm 順序</a></li>
+      <li><a href="#n7">n+1 → splitting tree → coupling constant（講義的 compound 考一個）</a></li>
+      <li><a href="#p19">例題 19-1、19-2「一定要會」</a></li>
+    </ul>
+  </div>
+  <div class="map-box">
+    <h4>Ch 26 層析原理</h4>
+    <ul>
+      <li><a href="#c1">能只用 retention time 表示的參數：k、α</a></li>
+      <li><a href="#c2">N、H 用 t_R、W、L 表示「一定要會」</a></li>
+      <li><a href="#c2">W、τ 各是什麼</a></li>
+    </ul>
+  </div>
+  <div class="map-box">
+    <h4>Ch 27 GC</h4>
+    <ul>
+      <li><a href="#g1">GC 基本構造、主要元件</a></li>
+      <li><a href="#g2">FID vs TCD 比較（detector 一定會考）</a></li>
+      <li><a href="#g3">量氫氣怎麼選 carrier gas</a></li>
+      <li><a href="#g4">WCOT、SCOT、FSWC；Table 27-2「一定會考」</a></li>
+      <li><a href="#g5">Silanol 與拖尾、film thickness、bleeding</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="tip"><b>老師勾的課本題：</b>例題 19-1、19-2；習題 19-3、19-9、19-27；習題 27-3、27-5、27-7。Ch 26 沒有勾題。題目原文與解答在本頁最後兩節。</div>
+
+<!-- ════════════ 19-1 ════════════ -->
+<div id="n1" class="section-heading sh-blue">
+  <span class="num">19-1</span>
+  <span class="label">α／β state 與 ΔE · Energy Levels in a Magnetic Field</span>
+  <span class="rule"></span>
+</div>
+
+<p>老師的指南針類比：指南針順著地磁排好是低能量；用手指把它推成反方向，要輸入能量。氫核（proton）有 spin，放進外加磁場 B₀ 後也只有兩種排法。</p>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 640 190" width="640" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+  <defs>
+    <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EAE8F2"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9A0B8"/></marker>
+  </defs>
+  <line x1="60" y1="160" x2="60" y2="35" stroke="#EAE8F2" stroke-width="2.2" marker-end="url(#aw)"/>
+  <text x="60" y="24" fill="#EAE8F2" font-size="14" text-anchor="middle">B₀</text>
+  <text x="60" y="180" fill="rgba(220,218,236,0.6)" font-size="11" text-anchor="middle">外加磁場</text>
+  <line x1="150" y1="50" x2="320" y2="50" stroke="#7BABB2" stroke-width="2"/>
+  <line x1="150" y1="145" x2="320" y2="145" stroke="#7BABB2" stroke-width="2"/>
+  <text x="332" y="55" fill="#EAE8F2" font-size="14">β state（高能量）</text>
+  <text x="332" y="150" fill="#EAE8F2" font-size="14">α state（低能量）</text>
+  <line x1="235" y1="138" x2="235" y2="57" stroke="#D9A0B8" stroke-width="1.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <text x="246" y="102" fill="#D9A0B8" font-size="14">ΔE = hν</text>
+  <text x="480" y="95" fill="#90C8D0" font-size="13">吸收 hν：α → β</text>
+  <text x="480" y="116" fill="#90C8D0" font-size="13">掉回 α：放出 hν 給 detector</text>
+</svg>
+<div class="svg-caption">Fig. — α／β 兩個能階；照進來的輻射能量剛好等於 ΔE 才會被吸收（11/16、11/24 板書）</div>
+</div>
+
+<div class="eq">ΔE = hν，　ν = <span class="frac"><span>γ B₀</span><span>2π</span></span><span class="no">eq 19-5</span></div>
+
+<div class="term"><b>ΔE 跟什麼有關？</b>跟磁場成正比。B₀ 越大，ΔE 越大，吸收的頻率 ν 越高。γ 是 <span class="en">magnetogyric ratio</span>，¹H 的 γ ＝ 2.68 × 10⁸ T⁻¹s⁻¹（板書寫 2.67 × 10⁸）。</div>
+<div class="term"><b>NMR 怎麼運作：</b>儀器先加 B₀，讓質子分成 α、β 兩群；再照射 radio-frequency 的輻射，α 的質子吸收 hν 跳到 β；掉回來時放出的 hν 被 detector 收到，就是訊號。</div>
+
+<div class="eq"><span class="frac"><span>N<sub>j</sub></span><span>N<sub>0</sub></span></span> = exp<span style="font-style:normal">(</span>−<span class="frac"><span>ΔE</span><span>kT</span></span><span style="font-style:normal">)</span> = exp<span style="font-style:normal">(</span>−<span class="frac"><span>γ h B₀</span><span>2π kT</span></span><span style="font-style:normal">)</span><span class="no">eq 19-6（Boltzmann）</span></div>
+
+<p>N<sub>j</sub> 是高能階（β）的數目，N<sub>0</sub> 是低能階（α）的數目。比值算出來約 0.99997，表示兩邊幾乎一樣多，α 只多一點點。訊號就靠這「多出來的一點點」，所以 NMR 靈敏度低；B₀ 越大，多出來的越多。這是例題 19-2，解法見<a href="#p19" style="color:var(--purple)">課本題 Ch 19</a>。</p>
+
+<!-- ════════════ 19-2 ════════════ -->
+<div id="n2" class="section-heading sh-blue">
+  <span class="num">19-2</span>
+  <span class="label">B₀、B_in、B_eff · Electron Shielding <span class="must">定義要懂</span></span>
+  <span class="rule"></span>
+</div>
+
+<table>
+  <tr><th style="width:22%">符號</th><th>是什麼</th></tr>
+  <tr><td>B₀</td><td>儀器給的外加磁場 <span class="en">applied magnetic field</span></td></tr>
+  <tr><td>B<sub>in</sub></td><td><span class="en">induced magnetic field</span>：H 周圍的電子在 B₀ 中環流，自己產生的小磁場，通常與 B₀ 反向</td></tr>
+  <tr><td>B<sub>eff</sub></td><td><span class="en">effective magnetic field</span>：質子實際感受到的磁場。<b>B<sub>eff</sub> ＝ B₀ − B<sub>in</sub></b>（板書數字：100 − 20 ＝ 80）</td></tr>
+</table>
+
+<div class="callout"><div>一條線記到底：<b>electron density ↓ → B<sub>in</sub> ↓ → B<sub>eff</sub> ↑ → ΔE ↑ → ν ↑ → δ ↑</b>。老師複習時的說法是「B<sub>eff</sub> 越大，峰出現在 ppm 越高的地方」。</div></div>
+
+<div class="compare-grid">
+  <div class="compare-box pos">
+    <h4>Shielded 被遮蔽</h4>
+    <p>電子多，B<sub>in</sub> 大，B<sub>eff</sub> 小 → ΔE 小、ν 低 → <b>δ 小，峰在右邊</b>（upfield）。例：CH₄。</p>
+  </div>
+  <div class="compare-box neg">
+    <h4>Deshielded 去遮蔽</h4>
+    <p>電子被拉走，B<sub>in</sub> 小，B<sub>eff</sub> 大 → ΔE 大、ν 高 → <b>δ 大，峰在左邊</b>（downfield）。例：CH₃Cl，Cl 把電子拉走。</p>
+  </div>
+</div>
+
+<div class="tip"><b>記法：</b>電子是 H 的棉被。棉被被拉走（deshielded）就直接吹到 B₀，δ 變大。「deshielded ＝ downfield ＝ δ 大」三個 d 一夥。</div>
+
+<div class="term"><b>板書例（11/30）CH₄ vs CH₃Cl：</b>CH₄ 是 B₀ 10 − B<sub>in</sub> 5 ＝ B<sub>eff</sub> 5；CH₃Cl 的電子被 Cl 拉走，B<sub>in</sub> 只剩 3，B<sub>eff</sub> ＝ 7，所以 CH₃Cl 的峰在比較左邊（δ 較大）。</div>
+<div class="term"><b>苯環 ring current：</b>苯環的 π 電子環流產生的 B<sub>in</sub>，在環外 H 的位置剛好與 B₀ <b>同向</b>，所以 B<sub>eff</sub> 變大（板書另一組數字 100 ＋ 15 ＝ 115），苯的 H 才會跑到 7.27 ppm 那麼左邊。</div>
+
+<!-- ════════════ 19-3 ════════════ -->
+<div id="n3" class="section-heading sh-blue">
+  <span class="num">19-3</span>
+  <span class="label">Chemical Equivalence · 訊號數 <span class="must">會考一題畫結構</span></span>
+  <span class="rule"></span>
+</div>
+
+<p>化學環境一樣的 H 叫 <span class="hl">chemically equivalent</span>，它們吸收同一個頻率，在圖譜上合成<b>一組訊號</b>（one signal）。判斷法：把那顆 H 換成 Cl，如果得到的產物是同一個分子，這些 H 就等價。</p>
+
+<h3>數訊號三步驟</h3>
+<div class="step-row"><div class="n">1</div><div class="body">只圈<b>有接 H 的碳</b>（還有 O–H）。Cl、Br、沒有 H 的 C=O 都不算。</div></div>
+<div class="step-row"><div class="n">2</div><div class="body">同一顆碳上的 H 先當成一組（例外：碳旁邊有不對稱結構時才會不同，老師沒考這種）。</div></div>
+<div class="step-row"><div class="n">3</div><div class="body">位置一樣（對稱）的碳合併成同一組。剩幾組就是幾個 signal。</div></div>
+
+<div class="svg-wrap">
+<div class="mols">
+  <figure><svg viewBox="0 0 188 116" width="188" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="49.0" x2="94.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="67.0" x2="94.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="49.0" x2="130.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="67.0" x2="130.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="139.0" y1="58.0" x2="157.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="94.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="130.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="130.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="166.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+</svg><figcaption>propane：2 signals</figcaption></figure>
+  <figure><svg viewBox="0 0 224 116" width="224" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="139.0" y1="58.0" x2="157.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="175.0" y1="58.0" x2="193.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="49.0" x2="94.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="67.0" x2="94.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="49.0" x2="130.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="67.0" x2="130.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="166.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">O</text>
+<text x="202.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#B09EE0">H</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="94.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="130.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E5B574">H</text>
+<text x="130.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E5B574">H</text>
+</svg><figcaption>1-propanol：4 signals</figcaption></figure>
+  <figure><svg viewBox="0 0 152 116" width="152" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="49.0" x2="94.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="67.0" x2="94.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="94.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+</svg><figcaption>Cl₂CH–CH₂Cl：2 signals</figcaption></figure>
+</div>
+<div class="svg-caption">同一種顏色的 H 是同一組（11/24、12/1 板書的例子）</div>
+</div>
+
+<div class="term"><b>板書其他例：</b>benzyl acetate（C₆H₅–CH₂–O–CO–CH₃）3 signals，位置 2.1（CH₃）、5.2（CH₂）、7.4 ppm（苯環 H）。TMS 的 12 顆 H 全部等價，只有 1 個 signal。</div>
+<div class="tip"><b>反過來考（畫結構）：</b>題目給分子式與訊號數、位置、分裂，要你畫出結構。做法是先用 ppm 表判斷有哪些官能基，再用 n+1 rule 看每組隔壁有幾顆 H，把片段接起來。</div>
+
+<!-- ════════════ 19-4 ════════════ -->
+<div id="n4" class="section-heading sh-blue">
+  <span class="num">19-4</span>
+  <span class="label">Chemical Shift δ · 單位與定義 <span class="must">分母是誰</span></span>
+  <span class="rule"></span>
+</div>
+
+<div class="eq">δ（ppm）= <span class="frac"><span>observed shift from TMS in Hz</span><span>spectrometer frequency in Hz</span></span> × 10⁶</div>
+
+<div class="term"><b>白話：</b>δ ＝ 這顆 H 的吸收頻率比 TMS 高多少 Hz，除以<b>儀器頻率</b>。實際計算時分母用 MHz、不乘 10⁶，直接得到 ppm：δ ＝ Hz ÷ MHz。</div>
+
+<div class="svg-wrap">
+<div class="mols"><figure><svg viewBox="0 0 152 136" width="152" height="136" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="68.0" x2="47.0" y2="68.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="85.0" y1="68.0" x2="105.0" y2="68.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="76.0" y1="59.0" x2="76.0" y2="39.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="76.0" y1="77.0" x2="76.0" y2="97.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="76.0" y="73.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Si</text>
+<text x="30.0" y="73.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">H₃C</text>
+<text x="122.0" y="73.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">CH₃</text>
+<text x="76.0" y="27.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">CH₃</text>
+<text x="76.0" y="119.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">CH₃</text>
+</svg><figcaption>TMS, tetramethylsilane, Si(CH₃)₄</figcaption></figure></div>
+<div class="svg-caption">TMS 是 δ ＝ 0 的基準。板書：electron shielding effect is more significant than almost all organic compounds（12 顆 H 都被遮蔽得很好，峰在最右邊）</div>
+</div>
+
+<h3>60 MHz vs 300 MHz：為什麼要買高 MHz 的儀器</h3>
+<table>
+  <tr><th>儀器</th><th>苯的 H 離 TMS</th><th>δ</th></tr>
+  <tr><td>300 MHz</td><td>2181 Hz</td><td>2181 ÷ 300 ＝ <b>7.27 ppm</b></td></tr>
+  <tr><td>60 MHz</td><td>436 Hz</td><td>436 ÷ 60 ＝ <b>7.27 ppm</b></td></tr>
+</table>
+<div class="callout"><div><b>δ（ppm）不隨儀器改變，Hz 會。</b>同樣 0～7.27 ppm 這一段，60 MHz 的儀器只有 436 Hz 寬，300 MHz 有 2181 Hz 寬。高 MHz 的儀器把峰<b>拉得更開</b>，原本擠在一起的峰可以分開（解析度好）；另外 ΔE 變大，α 多出來的比例變多，<b>訊號更強</b>（靈敏度高）。這就是習題 19-3 的答案方向。</div></div>
+
+<!-- ════════════ 19-5 ════════════ -->
+<div id="n5" class="section-heading sh-rose">
+  <span class="num">19-5</span>
+  <span class="label">官能基 ppm 表 · 要背 <span class="must">至少前後順序</span></span>
+  <span class="rule"></span>
+</div>
+
+<p>12/4 小考考過各官能基的 δ 區間。老師 12/21 的要求是「大約位置、至少前後順序」。下圖照 12/1 板書的橫條位置重畫，<b>數字是從板書讀出來的約略值</b>，原圖放在下面可以對照。</p>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 680 262" width="680" height="262" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+  <!-- x = 620 - 48*ppm -->
+  <g font-size="12" fill="#EAE8F2">
+    <rect x="44" y="34" width="96" height="9" rx="4" fill="#D9A0B8"/><text x="92" y="27" text-anchor="middle">R–COOH　10–12</text>
+    <rect x="140" y="74" width="48" height="9" rx="4" fill="#D9A0B8"/><text x="164" y="67" text-anchor="middle">R–CHO　9–10</text>
+    <rect x="236" y="114" width="72" height="9" rx="4" fill="#B09EE0"/><text x="272" y="107" text-anchor="middle">Ar–H　6.5–8</text>
+    <rect x="308" y="154" width="96" height="9" rx="4" fill="#90C8D0"/><text x="356" y="147" text-anchor="middle">C=C–H　4.5–6.5</text>
+    <rect x="380" y="34" width="144" height="9" rx="4" fill="rgba(229,181,116,0.75)"/><text x="452" y="27" text-anchor="middle">R–O–H　約 2–5（範圍寬）</text>
+    <rect x="404" y="74" width="86" height="9" rx="4" fill="#6ECBA8"/><text x="447" y="67" text-anchor="middle">Y–C–H　2.7–4.5</text>
+    <rect x="490" y="114" width="34" height="9" rx="4" fill="#6ECBA8"/><text x="507" y="107" text-anchor="middle">O=C–C–H　2–2.7</text>
+    <rect x="524" y="154" width="72" height="9" rx="4" fill="#7BABB2"/><text x="560" y="147" text-anchor="middle">C–H　0.5–2</text>
+  </g>
+  <line x1="30" y1="200" x2="640" y2="200" stroke="#EAE8F2" stroke-width="1.4"/>
+  <path d="M30,200 l9,-5 v10 z" fill="#EAE8F2"/>
+  <g stroke="#EAE8F2" stroke-width="1.2">
+    <line x1="620" y1="195" x2="620" y2="205"/><line x1="572" y1="195" x2="572" y2="205"/><line x1="524" y1="195" x2="524" y2="205"/>
+    <line x1="476" y1="195" x2="476" y2="205"/><line x1="428" y1="195" x2="428" y2="205"/><line x1="380" y1="195" x2="380" y2="205"/>
+    <line x1="332" y1="195" x2="332" y2="205"/><line x1="284" y1="195" x2="284" y2="205"/><line x1="236" y1="195" x2="236" y2="205"/>
+    <line x1="188" y1="195" x2="188" y2="205"/><line x1="140" y1="195" x2="140" y2="205"/><line x1="92" y1="195" x2="92" y2="205"/>
+    <line x1="44" y1="195" x2="44" y2="205"/>
+  </g>
+  <g font-size="12" fill="rgba(220,218,236,0.8)" text-anchor="middle">
+    <text x="620" y="222">0</text><text x="572" y="222">1</text><text x="524" y="222">2</text><text x="476" y="222">3</text>
+    <text x="428" y="222">4</text><text x="380" y="222">5</text><text x="332" y="222">6</text><text x="284" y="222">7</text>
+    <text x="236" y="222">8</text><text x="188" y="222">9</text><text x="140" y="222">10</text><text x="92" y="222">11</text><text x="44" y="222">12</text>
+  </g>
+  <text x="620" y="186" fill="#E5B574" font-size="11" text-anchor="middle">TMS</text>
+  <text x="340" y="250" fill="rgba(220,218,236,0.6)" font-size="12" text-anchor="middle">δ (ppm)　←　deshielded（左）　　　　shielded（右）　→</text>
+</svg>
+<div class="svg-caption">Y ＝ 電負度高的原子（O、Cl、Br…）。數值為板書橫條的約略位置。</div>
+</div>
+
+<div class="flash">由右到左（δ 由小到大）：<span class="key">烷基 C–H</span> → <span class="key">C=O 旁邊的 C–H</span> → <span class="key">接電負度高原子的 C–H</span> → <span class="key">雙鍵 C=C–H</span> → <span class="key">苯環 H</span> → <span class="key">醛 CHO</span> → <span class="key">酸 COOH</span><br>老師口訣的順序：甲烷 → 旁邊有高電負度 → 雙鍵 → 苯環 → 醛、酸。</div>
+
+<details class="fig-fold">
+  <summary>板書原圖（12/1）官能基 ppm 位置</summary>
+  <div class="fig-body"><img class="wide" src="img/yifen2-final/ppm-table.jpg" alt="12/1 板書：官能基 ppm 位置圖"></div>
+</details>
+
+<!-- ════════════ 19-6 ════════════ -->
+<div id="n6" class="section-heading sh-blue">
+  <span class="num">19-6</span>
+  <span class="label">Spin-Spin Coupling 與 n+1 Rule</span>
+  <span class="rule"></span>
+</div>
+
+<p><span class="hl">Spin-spin coupling</span>：隔壁碳上的 H 自己也是小磁鐵，它的磁場會加到或減掉這顆 H 的 B<sub>eff</sub>，所以峰分裂（<span class="hl">splitting</span>）成好幾根。</p>
+
+<div class="reaction-box"><b>n+1 rule（板書原句）：</b>one proton has <b>n</b> neighboring protons (must be chemical equivalence) → <b>n + 1</b> peaks.<br>n ＝ <b>隔壁碳上</b>等價 H 的數目，不是自己這顆碳上的。</div>
+
+<table>
+  <tr><th class="c">n</th><th class="c">峰數</th><th>名稱</th></tr>
+  <tr><td class="c">0</td><td class="c">1</td><td>singlet</td></tr>
+  <tr><td class="c">1</td><td class="c">2</td><td>doublet</td></tr>
+  <tr><td class="c">2</td><td class="c">3</td><td>triplet</td></tr>
+  <tr><td class="c">3</td><td class="c">4</td><td>quartet</td></tr>
+  <tr><td class="c">6</td><td class="c">7</td><td>septet</td></tr>
+</table>
+
+<div class="svg-wrap">
+<div class="mols">
+  <figure><svg viewBox="0 0 152 116" width="152" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="49.0" x2="94.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="67.0" x2="94.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="94.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+</svg><figcaption>1,1,2-trichloroethane</figcaption></figure>
+  <figure><svg viewBox="0 0 152 116" width="152" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="49.0" x2="94.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="67.0" x2="94.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="94.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Br</text>
+</svg><figcaption>bromoethane</figcaption></figure>
+</div>
+<div class="svg-caption">12/1 板書的兩個例題</div>
+</div>
+
+<table>
+  <tr><th>分子</th><th>哪組 H</th><th>隔壁有幾顆（n）</th><th>峰數</th></tr>
+  <tr><td rowspan="2">Cl₂CH–CH₂Cl</td><td><span class="hl-rose">CH</span>（1H，5.7 ppm）</td><td>2</td><td>3（triplet）</td></tr>
+  <tr><td><span class="hl-green">CH₂</span>（2H，3.95 ppm）</td><td>1</td><td>2（doublet）</td></tr>
+  <tr><td rowspan="2">CH₃CH₂Br</td><td><span class="hl-rose">CH₃</span>（3H）</td><td>2</td><td>3（triplet）</td></tr>
+  <tr><td><span class="hl-green">CH₂</span>（2H）</td><td>3</td><td>4（quartet）</td></tr>
+</table>
+
+<!-- ════════════ 19-7 ════════════ -->
+<div id="n7" class="section-heading sh-rose">
+  <span class="num">19-7</span>
+  <span class="label">Splitting Tree 與 Coupling Constant <span class="must">講義的 compound 考其中一個</span></span>
+  <span class="rule"></span>
+</div>
+
+<div class="term"><b>Coupling constant（J，單位 Hz）：</b>板書寫「impact of H on H」，一顆 H 對另一顆 H 的影響大小，也就是<b>分岔出來兩根之間的距離</b>。</div>
+<div class="callout"><div><b>n+1 rule 什麼時候不能直接用？</b>當隔壁的 H <b>不等價</b>（coupling constant 不一樣）時，不能把它們加起來算 n。要一個一個分：先被第一個 H 分一次，每一根再被第二個 H 分一次，畫成 splitting tree。</div></div>
+
+<h3>例一：cinnamaldehyde 中間那顆烯 H</h3>
+<div class="svg-wrap">
+<div class="mols">
+  <figure><svg viewBox="0 0 220 124" width="220" height="124" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="47.0" y1="62.0" x2="61.0" y2="62.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="79.0" y1="64.6" x2="101.0" y2="64.6" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="79.0" y1="59.4" x2="101.0" y2="59.4" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="119.0" y1="62.0" x2="141.0" y2="62.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="152.6" y1="53.0" x2="152.6" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="147.4" y1="53.0" x2="147.4" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="70.0" y1="53.0" x2="70.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="110.0" y1="71.0" x2="110.0" y2="93.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="159.0" y1="62.0" x2="181.0" y2="62.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="30.0" y="67.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C₆H₅</text>
+<text x="70.0" y="67.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="110.0" y="67.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="150.0" y="67.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="150.0" y="27.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">O</text>
+<text x="70.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="110.0" y="107.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E5B574">H</text>
+<text x="190.0" y="67.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+</svg><figcaption>cinnamaldehyde</figcaption></figure>
+  <figure>
+  <svg viewBox="0 0 400 190" width="400" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+    <g stroke="#E5B574" stroke-width="1.6" fill="none">
+      <line x1="160" y1="14" x2="160" y2="38"/>
+      <path d="M160,38 L124,66 M160,38 L196,66"/>
+      <line x1="124" y1="66" x2="124" y2="92"/><line x1="196" y1="66" x2="196" y2="92"/>
+      <path d="M124,92 L106,118 M124,92 L142,118 M196,92 L178,118 M196,92 L214,118"/>
+      <line x1="106" y1="118" x2="106" y2="156"/><line x1="142" y1="118" x2="142" y2="156"/>
+      <line x1="178" y1="118" x2="178" y2="156"/><line x1="214" y1="118" x2="214" y2="156"/>
+    </g>
+    <line x1="70" y1="156" x2="250" y2="156" stroke="#EAE8F2" stroke-width="1.2"/>
+    <g font-size="11" fill="#EAE8F2">
+      <text x="222" y="58">12 Hz（被 <tspan fill="#D9A0B8" font-weight="700">H</tspan> 分成 2）</text>
+      <text x="222" y="110">6 Hz（再被 <tspan fill="#6ECBA8" font-weight="700">H</tspan> 各分成 2）</text>
+      <text x="160" y="176" text-anchor="middle">4 peaks，間距 6、6、6 Hz</text>
+    </g>
+  </svg>
+  <figcaption>中間烯 H（橘色）的 splitting tree</figcaption>
+  </figure>
+</div>
+<div class="svg-caption">12/9 板書：照 n+1 會猜 n ＝ 2 → 3 根（板書把 3 劃掉），實際是 2 × 2 ＝ 4 根</div>
+</div>
+
+<p>橘色那顆 H 有兩個鄰居：另一顆烯 H（粉紅，coupling constant 12 Hz）和醛基的 H（綠，6 Hz）。兩個鄰居不等價，所以先用 12 Hz 分成 2 根，每一根再用 6 Hz 分成 2 根，共 4 根。</p>
+
+<h3>例二：Cl–CH=CH–CH₂Cl</h3>
+<div class="svg-wrap">
+<div class="mols">
+  <figure><svg viewBox="0 0 188 116" width="188" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="31.0" y1="58.0" x2="49.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="67.0" y1="60.6" x2="85.0" y2="60.6" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="67.0" y1="55.4" x2="85.0" y2="55.4" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="139.0" y1="58.0" x2="157.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="94.0" y1="49.0" x2="94.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="49.0" x2="130.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="67.0" x2="130.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="166.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">Cl</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E5B574">H</text>
+<text x="130.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="130.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+</svg><figcaption>Cl–CH=CH–CH₂Cl：3 signals</figcaption></figure>
+  <figure>
+  <svg viewBox="0 0 330 200" width="330" height="200" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+    <g stroke="#E5B574" stroke-width="1.6" fill="none">
+      <line x1="160" y1="14" x2="160" y2="36"/>
+      <path d="M160,36 L124,62 M160,36 L196,62"/>
+      <line x1="124" y1="62" x2="124" y2="86"/><line x1="196" y1="62" x2="196" y2="86"/>
+      <path d="M124,86 L82,114 M124,86 L124,114 M124,86 L166,114"/>
+      <path d="M196,86 L154,114 M196,86 L196,114 M196,86 L238,114"/>
+      <line x1="82" y1="114" x2="82" y2="160"/><line x1="124" y1="114" x2="124" y2="160"/><line x1="166" y1="114" x2="166" y2="160"/>
+      <line x1="154" y1="114" x2="154" y2="160"/><line x1="196" y1="114" x2="196" y2="160"/><line x1="238" y1="114" x2="238" y2="160"/>
+    </g>
+    <line x1="50" y1="160" x2="270" y2="160" stroke="#EAE8F2" stroke-width="1.2"/>
+    <g font-size="11" fill="#EAE8F2">
+      <text x="204" y="54">12 Hz</text>
+      <text x="246" y="108">7 Hz</text>
+      <g text-anchor="middle" fill="rgba(220,218,236,0.75)">
+        <text x="103" y="174">7</text><text x="139" y="174">5</text><text x="160" y="174">2</text><text x="181" y="174">5</text><text x="217" y="174">7</text>
+      </g>
+      <text x="160" y="193" text-anchor="middle">6 peaks</text>
+    </g>
+  </svg>
+  <figcaption>中間烯 H（橘色）的 splitting tree</figcaption>
+  </figure>
+</div>
+<div class="svg-caption">12/9 板書：樹下面的數字 7、5、2、5、7 是相鄰兩根的間距（Hz）</div>
+</div>
+
+<table>
+  <tr><th>哪組 H</th><th>鄰居</th><th>峰數</th></tr>
+  <tr><td><span class="hl-rose">接 Cl 的烯 H</span>（1H）</td><td>中間烯 H 1 顆，n ＝ 1</td><td>2 peaks</td></tr>
+  <tr><td><span class="hl-gold">中間的烯 H</span>（1H）</td><td>烯 H 1 顆（12 Hz）＋ CH₂ 2 顆（板書數字對應 7 Hz），兩邊不等價</td><td>2 × 3 ＝ <b>6 peaks</b></td></tr>
+  <tr><td><span class="hl-green">CH₂</span>（2H）</td><td>中間烯 H 1 顆，n ＝ 1</td><td>2 peaks</td></tr>
+</table>
+
+<div class="tip"><b>哪幾個 compound 會考？</b>老師只說「講義裡帶看的兩三個 compound 會考其中一個」，沒有指名。上課畫過 splitting 的就是這三個：Cl₂CH–CH₂Cl、cinnamaldehyde、Cl–CH=CH–CH₂Cl（這個名單是我依板書整理的推測）。三個都練到會畫樹比較保險。</div>
+
+<details class="fig-fold">
+  <summary>板書原圖（12/9）splitting tree 兩張</summary>
+  <div class="fig-body">
+    <img class="wide" src="img/yifen2-final/splitting-tree-1.jpg" alt="12/9 板書：cinnamaldehyde splitting tree">
+    <img class="wide" style="margin-top:10px" src="img/yifen2-final/splitting-tree-2.jpg" alt="12/9 板書：Cl–CH=CH–CH2Cl">
+  </div>
+</details>
+
+<!-- ════════════ 19-8 ════════════ -->
+<div id="n8" class="section-heading sh-blue">
+  <span class="num">19-8</span>
+  <span class="label">NMR 磁鐵構造 · Superconducting Magnet</span>
+  <span class="rule"></span>
+</div>
+<p>11/24 板書，由內到外四層。老師複習時沒有點名這段，知道就好。</p>
+<div class="step-row"><div class="n">1</div><div class="body"><b>Superconducting magnet</b>：低溫下環流的電流產生磁場，泡在 <b>liquid helium</b>（−269 °C）裡。</div></div>
+<div class="step-row"><div class="n">2</div><div class="body"><b>Radio-frequency</b> 發射與 <b>detector</b>（並排）。</div></div>
+<div class="step-row"><div class="n">3</div><div class="body"><b>Liquid nitrogen</b>（包在液氦外面保冷）。</div></div>
+<div class="step-row"><div class="n">4</div><div class="body"><b>Vacuum chamber</b>（真空層隔熱）。</div></div>
+
+<!-- ════════════ 26-1 ════════════ -->
+<div id="c1" class="section-heading sh-amber">
+  <span class="num">26-1</span>
+  <span class="label">K、k、α · 能用 Retention Time 表示的參數 <span class="must">很重要</span></span>
+  <span class="rule"></span>
+</div>
+
+<p>層析（chromatography）：樣品 A 被 <span class="hl">mobile phase</span>（m）帶著走過塞了 <span class="hl">stationary phase</span>（s）的管柱（column，長度 L）。A 一直在兩相之間來回：A(m) ⇌ A(s)。待在 stationary phase 越久的成分，越晚出來。</p>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 640 220" width="640" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+  <line x1="50" y1="170" x2="610" y2="170" stroke="#EAE8F2" stroke-width="1.3"/>
+  <line x1="50" y1="170" x2="50" y2="20" stroke="#EAE8F2" stroke-width="1.3"/>
+  <path d="M50,170 L120,170 C128,170 130,140 135,140 C140,140 142,170 150,170 L330,170 C365,170 372,40 390,40 C408,40 415,170 450,170 L610,170" fill="none" stroke="#90C8D0" stroke-width="2"/>
+  <!-- tangents -->
+  <line x1="344" y1="170" x2="390" y2="20" stroke="rgba(217,160,184,0.7)" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="436" y1="170" x2="390" y2="20" stroke="rgba(217,160,184,0.7)" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="344" y1="182" x2="436" y2="182" stroke="#D9A0B8" stroke-width="1.5"/>
+  <line x1="344" y1="176" x2="344" y2="188" stroke="#D9A0B8" stroke-width="1.5"/><line x1="436" y1="176" x2="436" y2="188" stroke="#D9A0B8" stroke-width="1.5"/>
+  <text x="390" y="200" fill="#D9A0B8" font-size="13" text-anchor="middle">W（峰底寬）＝ 4τ</text>
+  <line x1="135" y1="140" x2="135" y2="60" stroke="rgba(220,218,236,0.35)" stroke-dasharray="3 3"/>
+  <line x1="390" y1="40" x2="390" y2="60" stroke="rgba(220,218,236,0.35)" stroke-dasharray="3 3"/>
+  <line x1="50" y1="75" x2="135" y2="75" stroke="#E5B574" stroke-width="1.4"/>
+  <text x="92" y="68" fill="#E5B574" font-size="13" text-anchor="middle">t_M</text>
+  <line x1="50" y1="100" x2="390" y2="100" stroke="#6ECBA8" stroke-width="1.4"/>
+  <text x="250" y="93" fill="#6ECBA8" font-size="13" text-anchor="middle">t_R</text>
+  <text x="135" y="132" fill="rgba(220,218,236,0.7)" font-size="11" text-anchor="middle">不被滯留的峰</text>
+  <text x="462" y="60" fill="rgba(220,218,236,0.7)" font-size="11">analyte 的峰</text>
+  <text x="600" y="162" fill="rgba(220,218,236,0.7)" font-size="12" text-anchor="end">time</text>
+  <text x="58" y="30" fill="rgba(220,218,236,0.7)" font-size="12">signal</text>
+</svg>
+<div class="svg-caption">Chromatogram：t_M ＝ mobile phase 自己走完管柱的時間；t_R ＝ retention time；W ＝ 峰底寬</div>
+</div>
+
+<table>
+  <tr><th style="width:30%">參數</th><th>定義</th><th style="width:30%">用時間表示</th></tr>
+  <tr><td>Distribution constant K<br><span class="src-note">eq 26-2</span></td><td>K ＝ c<sub>S</sub> / c<sub>M</sub> ＝ (n<sub>S</sub>/V<sub>S</sub>) / (n<sub>M</sub>/V<sub>M</sub>)<br>analyte 在兩相的濃度比。K 大 → 待在 stationary phase 久 → t_R 長</td><td>—</td></tr>
+  <tr><td>溶質平均速度 v̄、mobile phase 速度 u</td><td>v̄ ＝ u × (analyte 在 mobile phase 的比例) ＝ u × 1/(1 ＋ k)<br><span class="src-note">eq 26-8</span></td><td>v̄ ＝ L / t_R<br>u ＝ L / t_M</td></tr>
+  <tr><td><b>Retention factor k</b><br><span class="src-note">eq 26-12</span></td><td>k ＝ n<sub>S</sub>/n<sub>M</sub> ＝ K·V<sub>S</sub>/V<sub>M</sub></td><td><b>k ＝ (t_R − t_M) / t_M</b></td></tr>
+  <tr><td><b>Selectivity factor α</b><br><span class="src-note">eq 26-15</span></td><td>α ＝ K<sub>B</sub>/K<sub>A</sub> ＝ k<sub>B</sub>/k<sub>A</sub>（A 跑得比 B 快，所以 α ＞ 1）</td><td><b>α ＝ (t_R,B − t_M) / (t_R,A − t_M)</b></td></tr>
+</table>
+
+<div class="reaction-box"><b>k 的推導（板書）：</b>v̄ ＝ u/(1＋k) → L/t_R ＝ (L/t_M) × 1/(1＋k) → 1 ＋ k ＝ t_R/t_M → <b>k ＝ (t_R − t_M)/t_M</b>。<br>α 把兩個成分的 k 相除，分母的 t_M 消掉，就得到上面那條。</div>
+<div class="tip"><b>老師的理由：</b>「你做實驗其實就是測到 retention time 而已」，所以能只用 t_R、t_M 算出來的 k、α 最實用。</div>
+
+<!-- ════════════ 26-2 ════════════ -->
+<div id="c2" class="section-heading sh-rose">
+  <span class="num">26-2</span>
+  <span class="label">Plate Number N 與 Plate Height H <span class="must">一定要會</span></span>
+  <span class="rule"></span>
+</div>
+
+<div class="term"><b>「板層 plate」是什麼？</b>借用蒸餾塔的概念。蒸餾塔裡每一層板子上，蒸氣和液體平衡一次，層數越多分得越乾淨。層析管柱裡其實沒有板子，是把管柱「想成」切成很多小段，每一段 analyte 在兩相間平衡一次。<b>N ＝ 板層數目</b>（越多越好，峰越窄），<b>H ＝ 每一層的高度</b>（越小越好）。</div>
+
+<div class="eq">N = <span class="frac"><span>L</span><span>H</span></span>，　H = <span class="frac"><span>σ²</span><span>L</span></span></div>
+
+<p>峰的形狀是 Gaussian distribution，σ 是它的標準差（用長度表示）。實驗量到的是時間，所以要把 σ 換成時間。推導四步：</p>
+
+<div class="step-row"><div class="n">1</div><div class="body"><b>τ 是什麼：</b>用時間表示的標準差。τ ＝ σ / v̄ ＝ σ / (L/t_R)，所以 <b>σ ＝ (L/t_R) × τ</b>。</div></div>
+<div class="step-row"><div class="n">2</div><div class="body"><b>W 是什麼：</b>峰底的寬度（在峰兩側畫切線，與基線交點的距離）。Gaussian 有約 96% 落在 ±2τ 之內，所以 <b>W ＝ 4τ</b>，也就是 τ ＝ W/4。</div></div>
+<div class="step-row"><div class="n">3</div><div class="body">代回去：σ ＝ (L/t_R) × (W/4) ＝ <b>LW / 4t_R</b>。</div></div>
+<div class="step-row"><div class="n">4</div><div class="body">代進 H ＝ σ²/L，再代進 N ＝ L/H。</div></div>
+
+<div class="eq">H = <span class="frac"><span>L W²</span><span>16 t<sub>R</sub>²</span></span><span class="no">eq 26-20</span></div>
+<div class="eq">N = 16 <span style="font-style:normal">(</span><span class="frac"><span>t<sub>R</sub></span><span>W</span></span><span style="font-style:normal">)</span>²<span class="no">eq 26-21</span></div>
+<div class="eq">N = 5.54 <span style="font-style:normal">(</span><span class="frac"><span>t<sub>R</sub></span><span>W<sub>1/2</sub></span></span><span style="font-style:normal">)</span>²<span class="no">eq 26-22，W<sub>1/2</sub> ＝ 半高寬</span></div>
+
+<div class="callout"><div>讀法：t_R 一樣時，<b>峰越窄（W 小）→ N 越大 → 效率越好</b>。峰寬、拖尾（tailing）就會和旁邊的峰重疊（overlap）。</div></div>
+
+<!-- ════════════ 27-1 ════════════ -->
+<div id="g1" class="section-heading sh-blue">
+  <span class="num">27-1</span>
+  <span class="label">GC 基本構造 · Block Diagram of a Typical GC <span class="must">主要元件</span></span>
+  <span class="rule"></span>
+</div>
+
+<div class="term"><b>兩種 GC：</b><b>GLC</b>（gas-liquid chromatography，stationary phase 是液體，主流）與 <b>GSC</b>（gas-solid，stationary phase 是固體。板書：semi-permanent retention due to adsorption on solid surface，analyte 被固體表面吸附住不太放，峰會拖尾，所以少用）。</div>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 680 150" width="680" height="150" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+  <defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D9A0B8"/></marker></defs>
+  <g fill="rgba(144,200,208,0.07)" stroke="#7BABB2" stroke-width="1.5">
+    <rect x="10" y="40" width="118" height="62" rx="8"/><rect x="158" y="40" width="118" height="62" rx="8"/>
+    <rect x="306" y="40" width="118" height="62" rx="8"/><rect x="454" y="40" width="100" height="62" rx="8"/>
+    <rect x="578" y="40" width="98" height="62" rx="8"/>
+  </g>
+  <g stroke="#D9A0B8" stroke-width="1.5" marker-end="url(#ag)">
+    <line x1="130" y1="71" x2="155" y2="71"/><line x1="278" y1="71" x2="303" y2="71"/><line x1="426" y1="71" x2="451" y2="71"/><line x1="556" y1="71" x2="575" y2="71"/>
+  </g>
+  <g fill="#EAE8F2" font-size="13" text-anchor="middle">
+    <text x="69" y="66">⓪ Carrier gas</text><text x="69" y="86" font-size="11" fill="rgba(220,218,236,0.65)">cylinder 鋼瓶</text>
+    <text x="217" y="66">① Injection port</text><text x="217" y="86" font-size="11" fill="rgba(220,218,236,0.65)">syringe ＋ septum</text>
+    <text x="365" y="66">② Column</text><text x="365" y="86" font-size="11" fill="rgba(220,218,236,0.65)">放在 oven 裡</text>
+    <text x="504" y="66">③ Detector</text><text x="504" y="86" font-size="11" fill="rgba(220,218,236,0.65)">FID、TCD…</text>
+    <text x="627" y="66" font-size="12">Chromatogram</text><text x="627" y="86" font-size="11" fill="rgba(220,218,236,0.65)">signal vs time</text>
+  </g>
+  <text x="340" y="130" fill="rgba(220,218,236,0.6)" font-size="12" text-anchor="middle">mobile phase ＝ carrier gas；stationary phase 在 column 裡</text>
+</svg>
+<div class="svg-caption">12/14 板書（課本 Fig 27-1）：老師把 GC 分成 carrier gas 加上 ①②③ 三部分</div>
+</div>
+
+<table>
+  <tr><th style="width:26%">元件</th><th>板書重點</th></tr>
+  <tr><td>⓪ Carrier gas</td><td>nitrogen、helium、argon（另列 hydrogen）；裝在 cylinders。流速：<b>packed column 25–150 mL/min；capillary 1–25 mL/min</b></td></tr>
+  <tr><td>① Sample injection system<br><span class="src-note">Fig 27-4</span></td><td>用 calibrated <b>micro syringe</b>（μL）穿過 diaphragm（<b>septum</b>，材質 rubber／silicone）注入。<b>The sample port is 50 °C higher than the boiling point of the least volatile compounds</b>（進樣口比最不易揮發成分的沸點高 50 °C，確保整個樣品瞬間氣化）</td></tr>
+  <tr><td>② Column ＋ oven<br><span class="src-note">Fig 27-8</span></td><td>column 放在恆溫箱裡。板書畫了溫度隨時間從 30 °C 升到 180 °C 的圖，就是 <b>temperature programming</b>（習題 27-3）</td></tr>
+  <tr><td>③ Detector</td><td>FID（要用 H₂）、TCD 等，見下一節</td></tr>
+</table>
+
+<div class="term"><b>層析圖能讀到什麼：</b>只有兩個數據。<b>retention time</b> 用來定性（是什麼），<b>peak area</b> 用來定量（有多少，面積正比於 mole 數）。定量時先做 peak area 對 concentration 的校正曲線，直線的那一段叫 <span class="en">linear range</span>，濃度太高線會彎掉。</div>
+
+<details class="fig-fold">
+  <summary>板書原圖（12/14）GC block diagram</summary>
+  <div class="fig-body"><img class="wide" src="img/yifen2-final/gc-block.jpg" alt="12/14 板書：block diagram of a typical GC"></div>
+</details>
+
+<!-- ════════════ 27-2 ════════════ -->
+<div id="g2" class="section-heading sh-rose">
+  <span class="num">27-2</span>
+  <span class="label">Detector · FID、TCD、ECD <span class="must">一定會考</span></span>
+  <span class="rule"></span>
+</div>
+
+<h3>Characterization of the ideal detector（12/14 板書七點）</h3>
+<ul>
+  <li>1. adequate sensitivity　<span class="q-zh">靈敏度要夠</span></li>
+  <li>2. good stability／reproducibility　<span class="q-zh">穩定、再現性好（同樣的樣品每次量到一樣的結果）</span></li>
+  <li>3. linear response over several orders of magnitude　<span class="q-zh">訊號與量成直線關係，而且範圍橫跨好幾個數量級（linear range 大）</span></li>
+  <li>4. short response time, independent of flow rate　<span class="q-zh">反應時間短，而且不受流速影響</span></li>
+  <li>5. high reliability and ease of use　<span class="q-zh">可靠、好操作</span></li>
+  <li>6. similarity in response toward all solutes　<span class="q-zh">對所有溶質的反應程度差不多（不會只對某幾類有訊號）</span></li>
+  <li>7. the detection process does not destruct samples　<span class="q-zh">偵測過程不破壞樣品（nondestructive）</span></li>
+</ul>
+
+<h3>FID · Flame Ionization Detector</h3>
+<div class="step-row"><div class="n">1</div><div class="body">The <b>most widely used</b> detector（Fig 27-9）。</div></div>
+<div class="step-row"><div class="n">2</div><div class="body">Column 出來的氣體 directed to a small <b>air-hydrogen flame</b>。</div></div>
+<div class="step-row"><div class="n">3</div><div class="body">有機物 <b>produce ions and electrons when pyrolyzed</b>（板書例：CH₃ ＋ O → CH₃O⁺ ＋ e⁻）。</div></div>
+<div class="step-row"><div class="n">4</div><div class="body">在一對電極加幾百伏特，<b>collect the current</b>。進來的碳越多，電流越大。</div></div>
+
+<h3>TCD · Thermal Conductivity Detector</h3>
+<div class="step-row"><div class="n">1</div><div class="body">核心是一條通電的 <b>filament</b>。它的電阻 R 跟溫度有關。老師統一只舉一種：<b>low T → greater R；high T → smaller R</b>（照老師板書寫）。</div></div>
+<div class="step-row"><div class="n">2</div><div class="body">只有 carrier gas（例 He，導熱好）時：He 從 filament 帶走很多熱 → T₀ 低 → R₀ 大 → I₀ 小。這是基線。</div></div>
+<div class="step-row"><div class="n">3</div><div class="body">Analyte（例 CHCl₃，導熱差）進來：帶走的熱變少 → T 上升 → R₁ 變小 → I₁ 變大。</div></div>
+<div class="step-row"><div class="n">4</div><div class="body"><b>ΔI ＝ I₁ − I₀ 就是 signal。</b>carrier gas 與 analyte 的 thermal conductivity 差越多，ΔI 越大。</div></div>
+<div class="term">板書另外三點：simplicity；sensitivity 約 10⁻⁸ g/mL；linear range 約 10⁵。<b>Not good for capillary column</b>, due to small volume of sample。注意 thermal conductivity 指的是<b>氣體</b>的導熱，不是 filament 的。</div>
+
+<h3>ECD · Electron-Capture Detector（Fig 27-11）</h3>
+<div class="step-row"><div class="n">1</div><div class="body">Eluate 通過一個 <b>radioactive β-emitter</b>，它放出 e⁻。</div></div>
+<div class="step-row"><div class="n">2</div><div class="body">這些電子讓 carrier gas 游離（Ar → Ar⁺ ＋ e⁻），量到一個穩定電流 I₀。</div></div>
+<div class="step-row"><div class="n">3</div><div class="body">Analyte 進來把電子抓走（uptakes e⁻）→ 電流<b>下降</b>到 I。</div></div>
+<div class="step-row"><div class="n">4</div><div class="body">ΔI ＝ I − I₀，軟體把它翻成向上的峰。</div></div>
+<div class="term"><b>適用：</b>電負度高、愛搶電子的化合物：<b>halogens、peroxides、quinones、nitro groups</b>。</div>
+
+<h3>FID vs TCD 比較 <span class="must">老師點名</span></h3>
+<table>
+  <tr><th style="width:24%"></th><th>FID</th><th>TCD</th></tr>
+  <tr><td>原理</td><td>在 air-H₂ 火焰中燒出離子，量電流</td><td>氣體導熱不同 → filament 溫度、電阻改變 → 電流改變</td></tr>
+  <tr><td>類型</td><td><b>mass-sensitive</b>（看單位時間進來多少量）</td><td><b>concentration-sensitive</b>（看腔體內的濃度）</td></tr>
+  <tr><td>靈敏度</td><td>高（課本 ~10⁻¹³ g/s）<span class="tb">課本補充</span></td><td>低很多（板書 ~10⁻⁸ g/mL）</td></tr>
+  <tr><td>Linear range</td><td>~10⁷ <span class="tb">課本補充</span></td><td>~10⁵</td></tr>
+  <tr><td>能測什麼</td><td>會燃燒的有機物（含碳）；對 H₂O、CO₂、惰性氣體沒反應 <span class="tb">課本補充</span></td><td>幾乎什麼都能測（universal），包含 H₂ 這類無機氣體</td></tr>
+  <tr><td>樣品</td><td>被燒掉（destructive）</td><td>不破壞（nondestructive）</td></tr>
+  <tr><td>其他</td><td>需要額外的 H₂ 和空氣</td><td>構造簡單；不適合 capillary column</td></tr>
+</table>
+
+<details class="fig-fold">
+  <summary>板書原圖（12/14）ideal detector 與 Fig 27-8 升溫圖</summary>
+  <div class="fig-body"><img class="wide" src="img/yifen2-final/ideal-detector.jpg" alt="12/14 板書：characterization of the ideal detector"></div>
+</details>
+
+<!-- ════════════ 27-3 ════════════ -->
+<div id="g3" class="section-heading sh-rose">
+  <span class="num">27-3</span>
+  <span class="label">量氫氣那題 <span class="must">老師說「期末考見」</span></span>
+  <span class="rule"></span>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">老師 12/18 上課出的題（中文轉述）</div>
+  <p>要用 GC 定量 hydrogen。(a) detector 用 FID 還是 TCD？(b) carrier gas 選哪一種最靈敏？</p>
+  <table>
+    <tr><th>氣體</th><th class="c">H₂</th><th class="c">He</th><th class="c">CH₄</th><th class="c">O₂</th><th class="c">N₂</th><th class="c">C₂H₆</th><th class="c">Ar</th><th class="c">CHCl₃</th></tr>
+    <tr><td>thermal conductivity（mW/m·K）</td><td class="c">182</td><td class="c">156.7</td><td class="c">34</td><td class="c">26.3</td><td class="c">26</td><td class="c">21.3</td><td class="c">18</td><td class="c">7.5</td></tr>
+  </table>
+  <details class="ans">
+    <summary>看解答</summary>
+    <div class="body">
+      <p><b>(a) 用 TCD。</b>FID 的燃料本身就是 H₂，火焰裡一直都有氫氣，量不出樣品的 H₂；而且 H₂ 不含碳，燒了不會產生離子。</p>
+      <p><b>(b) 不能用 He。</b>TCD 的訊號來自 carrier gas 與 analyte 的 thermal conductivity 差。H₂ 是 182，He 是 156.7，兩個太接近，ΔI 很小。要選跟 H₂ <b>差很多</b>的，也就是導熱小的 <b>N₂（26）或 Ar（18）</b>。</p>
+      <p>老師沒有公布要選哪一個，說「自己決定」。照數字 Ar 與 H₂ 差最多（182 − 18 ＝ 164），答 Ar 並寫出理由最完整；這一句是我依數字的推論。</p>
+      <p><b>反過來：</b>測一般有機物（導熱都很小）時，carrier gas 才要用導熱大的 He。</p>
+    </div>
+  </details>
+</div>
+
+<!-- ════════════ 27-4 ════════════ -->
+<div id="g4" class="section-heading sh-rose">
+  <span class="num">27-4</span>
+  <span class="label">Column 種類與 Table 27-2 <span class="must">一定會考</span></span>
+  <span class="rule"></span>
+</div>
+
+<div class="compare-grid">
+  <div class="compare-box neg">
+    <h4>Packed column 填充管柱</h4>
+    <p>管子裡填滿一顆顆 solid support（早期用 <b>diatomaceous earth</b> 矽藻土），液態 stationary phase 塗在顆粒表面。長度 1–6 m。1950 年代就有。</p>
+  </div>
+  <div class="compare-box pos">
+    <h4>Open tubular（capillary）column 毛細管柱</h4>
+    <p>中空的細管，stationary phase 在管壁上。長度 10–100 m，分離效率好。1977 年後 fused silica 出現才普及。</p>
+  </div>
+</div>
+
+<table>
+  <tr><th style="width:20%">簡稱</th><th style="width:36%">全名</th><th>特徵</th></tr>
+  <tr><td><b>SCOT</b></td><td>support-coated open tubular</td><td>管壁先塗一層 support（矽藻土），再塗 stationary phase。sample capacity 較大</td></tr>
+  <tr><td><b>WCOT</b></td><td>wall-coated open tubular</td><td>stationary phase 直接塗在管壁。效率比 SCOT 好</td></tr>
+  <tr><td><b>FSWC</b></td><td>fused-silica wall-coated（open tubular）</td><td>WCOT 的一種，現在的主流。板書三點：a) from specially <b>purified silica</b> containing minimal amount of <b>metal oxide</b>　b) <b>much thinner wall</b> than WCOT　c) coated <b>polyimide</b> coating（外層保護，所以柔軟可彎）</td></tr>
+</table>
+
+<h3>Table 27-2　Properties and Characteristics of Typical GC Columns</h3>
+<table>
+  <tr><th></th><th class="c">FSWC</th><th class="c">WCOT</th><th class="c">SCOT</th><th class="c">Packed</th></tr>
+  <tr><td>Length, m</td><td class="c">10–100</td><td class="c">10–100</td><td class="c">10–100</td><td class="c"><b>1–6</b></td></tr>
+  <tr><td>Inside diameter, mm</td><td class="c"><b>0.1–0.3</b></td><td class="c">0.25–0.75</td><td class="c">0.5</td><td class="c">2–4</td></tr>
+  <tr><td>Efficiency, plates/m</td><td class="c"><b>2000–4000</b></td><td class="c">1000–4000</td><td class="c">600–1200</td><td class="c">500–1000</td></tr>
+  <tr><td>Sample size, ng</td><td class="c"><b>10–75</b></td><td class="c">10–1000</td><td class="c">10–1000</td><td class="c">10–10⁶</td></tr>
+  <tr><td>Relative pressure</td><td class="c">Low</td><td class="c">Low</td><td class="c">Low</td><td class="c">High</td></tr>
+  <tr><td>Relative speed</td><td class="c">Fast</td><td class="c">Fast</td><td class="c">Fast</td><td class="c">Slow</td></tr>
+  <tr><td>Flexibility?</td><td class="c">Yes</td><td class="c">No</td><td class="c">No</td><td class="c">No</td></tr>
+  <tr><td>Chemical inertness</td><td class="c">Best</td><td class="c" colspan="2">→</td><td class="c">Poorest</td></tr>
+</table>
+<div class="src-note">Skoog 7e Table 27-2（課本 p.733）。老師上課帶看的是前四列。</div>
+
+<div class="flash"><b>效率</b>：FSWC ＞ WCOT ＞ SCOT ＞ packed。<b>樣品量</b>剛好反過來：packed 最大、FSWC 最小。<b>長度</b>：open tubular 10–100 m，packed 只有 1–6 m。<b>只有 FSWC 可以彎</b>，化學惰性也最好。</div>
+
+<!-- ════════════ 27-5 ════════════ -->
+<div id="g5" class="section-heading sh-blue">
+  <span class="num">27-5</span>
+  <span class="label">Stationary Phase · Silanol、Film Thickness、Bleeding</span>
+  <span class="rule"></span>
+</div>
+
+<h3>Silanol group 與拖尾</h3>
+<p>板書：silicate ＋ moisture → <span class="hl">silanol group</span>（Si–OH）→ adsorption of <b>polar species</b> onto the silicate surface of column → leading to <b>"distorted peaks"</b>。Si–OH 極性高，會吸住極性的 analyte 不放，峰就拖尾、分離效率變差。金屬氧化物雜質也有同樣的問題，所以 FSWC 要用純化過的 silica。</p>
+
+<p>解法：<span class="hl-rose">silanization</span>，把 Si–OH 蓋掉。</p>
+<div class="svg-wrap">
+<svg viewBox="0 0 660 150" width="660" height="150" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" font-size="14" fill="#EAE8F2">
+  <defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D9A0B8"/></marker></defs>
+  <text x="14" y="20" fill="#E5B574" font-size="12">Step 1</text>
+  <text x="14" y="50"><tspan fill="#7BABB2">表面</tspan>–Si–<tspan fill="#D9A0B8" font-weight="700">OH</tspan>　+　Cl–Si(CH₃)₂–Cl</text>
+  <line x1="290" y1="45" x2="340" y2="45" stroke="#D9A0B8" stroke-width="1.5" marker-end="url(#as)"/>
+  <text x="352" y="50"><tspan fill="#7BABB2">表面</tspan>–Si–O–Si(CH₃)₂–Cl　+　HCl</text>
+  <text x="14" y="92" fill="#E5B574" font-size="12">Step 2</text>
+  <text x="14" y="122"><tspan fill="#7BABB2">表面</tspan>–Si–O–Si(CH₃)₂–Cl　+　CH₃OH</text>
+  <line x1="290" y1="117" x2="340" y2="117" stroke="#D9A0B8" stroke-width="1.5" marker-end="url(#as)"/>
+  <text x="352" y="122"><tspan fill="#7BABB2">表面</tspan>–Si–O–Si(CH₃)₂–<tspan fill="#6ECBA8" font-weight="700">OCH₃</tspan>　+　HCl</text>
+</svg>
+<div class="svg-caption">Silanization：先用 dimethyldichlorosilane Cl₂Si(CH₃)₂ 反應，剩下的 Cl 再用甲醇換成 OCH₃。表面從極性的 OH 變成露出甲基（12/18 板書）</div>
+</div>
+
+<h3>Common liquid stationary phases</h3>
+<table>
+  <tr><th style="width:34%">種類</th><th>結構與用途</th></tr>
+  <tr><td><b>Polymethyl siloxane</b>（照板書寫法）</td><td>主鏈 –Si(R)₂–O– 重複。換 R 可以調極性：–CH₃、phenyl、–CH₂CH₂CH₂CN（cyanopropyl）、–CH₂CH₂CF₃（trifluoropropyl）。R 全是烷基時非極性</td></tr>
+  <tr><td><b>Polyethylene glycol</b></td><td>HO–CH₂CH₂–(O–CH₂CH₂)<sub>n</sub>–OH。<b>for separating polar species</b></td></tr>
+</table>
+
+<div class="term"><b>極性分類（12/21 板書）：</b>nonpolar ＝ dialkyl siloxanes、hydrocarbon-type；polar ＝ 含 –CN、C=O、–OH 的。</div>
+
+<h3>Basic properties of stationary phase（老師打星號）</h3>
+<ul>
+  <li>1. <b>low volatility</b>（不容易揮發，才不會被氣流帶走）</li>
+  <li>2. <b>thermal stability</b></li>
+  <li>3. <b>chemical inertness</b></li>
+  <li>4. <b>solvent characteristics</b>（老師打了雙星號）：不同 analyte 溶進去的程度要不一樣，才分得開</li>
+</ul>
+
+<div class="reaction-box"><b>Like dissolves like：</b>analyte must show some degree of compatibility (solubility) with the stationary phase。<br>K ＝ c<sub>S</sub>/c<sub>M</sub>。<b>high K → retention time ↑；low K → retention time ↓。</b><br>決定 retention 的兩件事：① <b>polarity</b>：stationary phase 的極性與 analyte 越接近，停越久　② <b>boiling point</b>：沸點越高，停越久。</div>
+
+<h3>Film thickness</h3>
+<div class="compare-grid">
+  <div class="compare-box pos">
+    <h4>Thick film（&gt; 1 μm）</h4>
+    <p><b>Advantages：</b>increased retention for highly volatile analytes；increased capacity（適合接 GC/MS、GC/IR）</p>
+    <p><b>Disadvantages：</b>less efficient；high temperature required；higher <b>bleeding</b></p>
+  </div>
+  <div class="compare-box neg">
+    <h4>Thin film</h4>
+    <p><b>Advantages：</b>highest efficiency；lower elution temperature；fast analysis</p>
+    <p><b>Weakness：</b>low capacity；limited trace analysis（太稀的測不到）</p>
+  </div>
+</div>
+
+<div class="term"><b>Bleeding（stationary phase loss）：</b>液態 stationary phase 被氣流慢慢帶走，越來越少。兩種解法：<b>chemical bonding</b>（第一層用化學鍵接在 fused silica 表面）與 <b>cross-linking</b>（鏈與鏈之間互相接起來，free radical 機制，課本 Table 27-3）。</div>
+
+<!-- ════════════ 課本題 Ch 19 ════════════ -->
+<div id="p19" class="section-heading sh-amber">
+  <span class="num">Q</span>
+  <span class="label">老師勾的課本題 · Ch 19</span>
+  <span class="rule"></span>
+</div>
+<p>題目是課本原文。先自己想，再點開解答。例題的解法是課本的；習題解答是我寫的，課本沒有附。</p>
+
+<div class="exam-box">
+  <div class="exam-title">Example 19-1 <span class="must">一定要會</span></div>
+  <div class="q-en">Some proton NMR instruments are equipped with a magnet that provides a field strength of 4.69 T. At what frequency would the hydrogen nucleus absorb in such a field?</div>
+  <div class="q-zh">磁場 4.69 T 時，氫核在什麼頻率吸收？</div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <div class="eq">ν₀ = <span class="frac"><span>γ B₀</span><span>2π</span></span> = <span class="frac"><span>(2.68 × 10⁸ T⁻¹s⁻¹)(4.69 T)</span><span>2π</span></span> = 2.00 × 10⁸ s⁻¹ = 200 MHz</div>
+    <p>所以「200 MHz 的 NMR」就是磁場 4.69 T 的儀器。同理 1.41 T ↔ 60 MHz、7.05 T ↔ 300 MHz。</p>
+  </div></details>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">Example 19-2 <span class="must">一定要會</span></div>
+  <div class="q-en">Calculate the relative number of protons in the higher and lower magnetic states when a sample is placed in a 4.69 T field at 20 °C.</div>
+  <div class="q-zh">樣品放在 4.69 T、20 °C，求高能階與低能階質子數目的比。</div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <div class="eq"><span class="frac"><span>N<sub>j</sub></span><span>N<sub>0</sub></span></span> = exp<span style="font-style:normal">(</span>−<span class="frac"><span>γ h B₀</span><span>2π kT</span></span><span style="font-style:normal">)</span></div>
+    <p>代入 γ ＝ 2.68 × 10⁸ T⁻¹s⁻¹、h ＝ 6.63 × 10⁻³⁴ J·s、B₀ ＝ 4.69 T、k ＝ 1.38 × 10⁻²³ J/K、T ＝ 293 K：</p>
+    <p>指數 ＝ −(2.68 × 10⁸ × 6.63 × 10⁻³⁴ × 4.69) ÷ (2π × 1.38 × 10⁻²³ × 293) ＝ −3.28 × 10⁻⁵</p>
+    <p><b>N<sub>j</sub>/N<sub>0</sub> ＝ e^(−3.28 × 10⁻⁵) ＝ 0.999967</b>；倒過來 N<sub>0</sub>/N<sub>j</sub> ＝ 1.000033。</p>
+    <p>意思：每一百萬顆高能階的質子，低能階只多 33 顆（33 ppm excess）。差這麼少，所以 NMR 靈敏度低；B₀ 越大，差越多。老師說這題「有他的目的」，就是要你看出這個結論，它也是 19-3 的理由之一。</p>
+  </div></details>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">Problem 19-3</div>
+  <div class="q-en">In NMR spectroscopy, what are the advantages of using a magnet with as great a field strength as possible?</div>
+  <div class="q-zh">NMR 用磁場越強的磁鐵越好，優點是什麼？</div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <p><b>1. 靈敏度（sensitivity）提高。</b>B₀ 越大 → ΔE 越大 → 依 Boltzmann 分布（eq 19-6），低能階多出來的質子越多 → 訊號越強。</p>
+    <p><b>2. 解析度（resolution）提高，圖譜比較好判讀。</b>chemical shift 換成 Hz 是跟 B₀ 成正比的（同樣 7.27 ppm，60 MHz 只有 436 Hz，300 MHz 有 2181 Hz），峰與峰拉得更開；但 coupling constant J 不隨 B₀ 改變。所以不同組的訊號不容易重疊，分裂的樣子也更清楚。</p>
+  </div></details>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">Problem 19-9</div>
+  <div class="q-en">A resonance is displaced 90 Hz from TMS at a magnetic field strength of 1.41 T. What will be the frequency difference at (a) 4.69 T, (b) 7.05 T, and (c) 18.8 T? What will be the chemical shifts δ at these same magnetic field strengths?</div>
+  <div class="q-zh">某個峰在 1.41 T 時離 TMS 90 Hz。換成 4.69、7.05、18.8 T 時差幾 Hz？δ 各是多少？</div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <p><b>想法：</b>離 TMS 的 Hz 跟 B₀ 成正比；δ（ppm）不隨磁場改變。</p>
+    <p>先算 δ：1.41 T 對應 60 MHz（ν₀ ＝ γB₀/2π），δ ＝ 90 Hz ÷ 60 MHz ＝ <b>1.5 ppm</b>。</p>
+    <table>
+      <tr><th>B₀</th><th>儀器頻率</th><th>離 TMS</th><th>δ</th></tr>
+      <tr><td>1.41 T</td><td>60 MHz</td><td>90 Hz</td><td>1.5 ppm</td></tr>
+      <tr><td>(a) 4.69 T</td><td>200 MHz</td><td>90 × 4.69/1.41 ＝ <b>300 Hz</b></td><td><b>1.5 ppm</b></td></tr>
+      <tr><td>(b) 7.05 T</td><td>300 MHz</td><td>90 × 7.05/1.41 ＝ <b>450 Hz</b></td><td><b>1.5 ppm</b></td></tr>
+      <tr><td>(c) 18.8 T</td><td>800 MHz</td><td>90 × 18.8/1.41 ＝ <b>1200 Hz</b></td><td><b>1.5 ppm</b></td></tr>
+    </table>
+    <p>檢查：300 Hz ÷ 200 MHz ＝ 1.5 ppm，對。</p>
+  </div></details>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">Problem 19-27</div>
+  <div class="q-en">Predict the appearance of the high-resolution proton NMR spectrum of (a) acetone. (b) acetaldehyde. (c) methyl ethyl ketone.</div>
+  <div class="q-zh">預測這三個分子的高解析 ¹H NMR 圖譜長相（幾組訊號、各分裂成幾根、大約在哪、面積比）。</div>
+  <div class="svg-wrap" style="margin-top:0.8rem">
+  <div class="mols">
+    <figure><svg viewBox="0 0 188 116" width="188" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="96.6" y1="49.0" x2="96.6" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="91.4" y1="49.0" x2="91.4" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="49.0" x2="130.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="67.0" x2="130.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="139.0" y1="58.0" x2="157.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">O</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="130.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="130.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="166.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+</svg><figcaption>(a) acetone</figcaption></figure>
+    <figure><svg viewBox="0 0 152 116" width="152" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="96.6" y1="49.0" x2="96.6" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="91.4" y1="49.0" x2="91.4" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">O</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+</svg><figcaption>(b) acetaldehyde</figcaption></figure>
+    <figure><svg viewBox="0 0 224 116" width="224" height="116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<line x1="67.0" y1="58.0" x2="85.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="103.0" y1="58.0" x2="121.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="139.0" y1="58.0" x2="157.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="96.6" y1="49.0" x2="96.6" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="91.4" y1="49.0" x2="91.4" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="49.0" y1="58.0" x2="31.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="49.0" x2="58.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="58.0" y1="67.0" x2="58.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="49.0" x2="130.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="130.0" y1="67.0" x2="130.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="166.0" y1="49.0" x2="166.0" y2="31.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="166.0" y1="67.0" x2="166.0" y2="85.0" stroke="#7BABB2" stroke-width="1.6"/>
+<line x1="175.0" y1="58.0" x2="193.0" y2="58.0" stroke="#7BABB2" stroke-width="1.6"/>
+<text x="58.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="130.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="166.0" y="63.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">C</text>
+<text x="94.0" y="27.0" text-anchor="middle" font-size="14" font-weight="400" fill="#EAE8F2">O</text>
+<text x="22.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="58.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#D9A0B8">H</text>
+<text x="130.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="130.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#6ECBA8">H</text>
+<text x="166.0" y="27.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E5B574">H</text>
+<text x="166.0" y="99.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E5B574">H</text>
+<text x="202.0" y="63.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E5B574">H</text>
+</svg><figcaption>(c) methyl ethyl ketone</figcaption></figure>
+  </div>
+  </div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <p><b>(a) Acetone</b>：兩個 CH₃ 對稱，6 顆 H 全部等價 → <b>1 signal</b>。隔壁是 C=O，沒有 H（n ＝ 0）→ <b>singlet</b>。位置在 C=O 旁邊的 C–H 區，約 2.1 ppm。</p>
+    <p><b>(b) Acetaldehyde</b>：<b>2 signals</b>，面積比 3 : 1。</p>
+    <ul>
+      <li><span class="hl-rose">CH₃</span>（3H）：隔壁 CHO 有 1 顆 H → <b>doublet</b>，約 2.2 ppm</li>
+      <li><span class="hl-green">CHO</span>（1H）：隔壁 CH₃ 有 3 顆 H → <b>quartet</b>，在醛的區域約 9.8 ppm</li>
+    </ul>
+    <p><b>(c) Methyl ethyl ketone</b>（CH₃–CO–CH₂–CH₃）：<b>3 signals</b>，面積比 3 : 2 : 3。</p>
+    <ul>
+      <li><span class="hl-rose">CH₃–CO</span>（3H）：隔壁是 C=O，n ＝ 0 → <b>singlet</b>，約 2.1 ppm</li>
+      <li><span class="hl-green">CH₂</span>（2H）：隔壁 CH₃ 有 3 顆 → <b>quartet</b>，約 2.4 ppm（也在 C=O 旁邊）</li>
+      <li><span class="hl-gold">CH₃</span>（乙基的，3H）：隔壁 CH₂ 有 2 顆 → <b>triplet</b>，約 1.0 ppm（一般烷基）</li>
+    </ul>
+    <p>ppm 的數字是一般參考值；考試寫出「在哪一區、誰比較左」就夠，重點是訊號數、分裂、面積比。</p>
+  </div></details>
+</div>
+
+<!-- ════════════ 課本題 Ch 27 ════════════ -->
+<div id="p27" class="section-heading sh-amber">
+  <span class="num">Q</span>
+  <span class="label">老師勾的課本題 · Ch 27</span>
+  <span class="rule"></span>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">Problem 27-3</div>
+  <div class="q-en">What is meant by temperature programming in GC? Why is it frequently used?</div>
+  <div class="q-zh">GC 的 temperature programming 是什麼？為什麼常用？</div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <p><b>是什麼：</b>分離進行的過程中，把 column 的溫度<b>連續地或分段地升高</b>（板書 Fig 27-8 畫的是 30 °C 升到 180 °C）。</p>
+    <p><b>為什麼：</b>樣品裡各成分的沸點範圍很寬時，用單一溫度（isothermal）兩頭都顧不到。</p>
+    <ul>
+      <li>溫度固定在低溫：低沸點的分得開，但高沸點的要等很久才出來，峰又寬又矮。</li>
+      <li>溫度固定在高溫：高沸點的很快出來，但低沸點的全部擠在最前面，分不開。</li>
+      <li>升溫：一開始低溫把低沸點的分開，之後升溫把高沸點的趕出來。<b>整張圖的峰都分得開、峰形窄，總分析時間也縮短。</b></li>
+    </ul>
+    <p><span class="tb">課本補充</span> 這題的文字解釋出自課本 27B-3（p.724）；上課板書只有那張升溫圖。</p>
+  </div></details>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">Problem 27-5</div>
+  <div class="q-en">What is the difference between a concentration-sensitive and a mass-sensitive detector? Are the following detectors mass or concentration sensitive? (a) thermal conductivity, (b) atomic emission, (c) thermionic, (d) electron capture, (e) flame photometric, (f) flame ionization.</div>
+  <div class="q-zh">concentration-sensitive 與 mass-sensitive 的 detector 差在哪？下列六種各屬於哪一類？</div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <p><b>Concentration-sensitive：</b>訊號正比於 analyte 在 mobile phase 中的<b>濃度</b>（mole/V）。流速改變或被別的氣體稀釋，訊號會跟著變。</p>
+    <p><b>Mass-sensitive：</b>訊號正比於<b>單位時間進入 detector 的 analyte 量</b>（mass flow rate）。流速改變對訊號影響小。</p>
+    <table>
+      <tr><th>Detector</th><th>類型</th><th>怎麼想</th></tr>
+      <tr><td>(a) Thermal conductivity（TCD）</td><td><b>concentration</b></td><td>看腔體裡氣體整體的導熱</td></tr>
+      <tr><td>(b) Atomic emission（AED）<span class="tb">課本補充</span></td><td><b>mass</b></td><td>把進來的原子全部激發，量發光</td></tr>
+      <tr><td>(c) Thermionic <span class="tb">課本補充</span></td><td><b>mass</b></td><td>構造像 FID，量產生的離子</td></tr>
+      <tr><td>(d) Electron capture（ECD）</td><td><b>concentration</b></td><td>看腔體裡有多少比例的電子被抓走</td></tr>
+      <tr><td>(e) Flame photometric（FPD）<span class="tb">課本補充</span></td><td><b>mass</b></td><td>在火焰中燒，量 S、P 的發光</td></tr>
+      <tr><td>(f) Flame ionization（FID）</td><td><b>mass</b></td><td>進來多少碳就燒出多少離子</td></tr>
+    </table>
+    <p><b>記法：</b>會把樣品「燒掉或打碎」的（FID、thermionic、FPD、AED）都是 mass-sensitive；不破壞樣品、看腔體狀態的（TCD、ECD）是 concentration-sensitive。</p>
+    <p>課本原題把 (d) 印成 electron captive，就是 electron capture。</p>
+  </div></details>
+</div>
+
+<div class="exam-box">
+  <div class="exam-title">Problem 27-7</div>
+  <div class="q-en">What are the major advantages and the principal limitations of each of the detectors listed in Question 27-5?</div>
+  <div class="q-zh">上一題六種 detector 各自的主要優點與限制。</div>
+  <details class="ans"><summary>看解答</summary><div class="body">
+    <table>
+      <tr><th style="width:22%">Detector</th><th>Advantages</th><th>Limitations</th></tr>
+      <tr><td>TCD</td><td>universal，有機、無機都能測；構造簡單；linear range 大（~10⁵）；nondestructive</td><td>靈敏度低；不適合 capillary column</td></tr>
+      <tr><td>FID</td><td>靈敏度高（~10⁻¹³ g/s）；linear range 大（~10⁷）；低雜訊、耐用好操作；對 H₂O、CO₂ 沒反應；流速變動影響小</td><td>destructive；只對可燃的含碳化合物有反應；要另外供應 H₂ 和空氣</td></tr>
+      <tr><td>ECD</td><td>對含 halogen、peroxide、quinone、nitro 等高電負度官能基的化合物<b>非常靈敏而且有選擇性</b>；基本上不破壞樣品</td><td>linear range 小（約 10²）；對 amines、alcohols、hydrocarbons 不靈敏；要用放射源</td></tr>
+      <tr><td>Thermionic <span class="tb">課本補充</span></td><td>對含 <b>P、N</b> 的化合物特別靈敏（比 FID 高約 500 倍、50 倍），適合測含磷農藥</td><td>destructive；只適用含 P、N 的化合物</td></tr>
+      <tr><td>FPD <span class="tb">課本補充</span></td><td>對含 <b>S、P</b> 的化合物有選擇性且靈敏，用在空氣與水的污染物、農藥</td><td>destructive；適用範圍窄</td></tr>
+      <tr><td>AED <span class="tb">課本補充</span></td><td><b>element-selective</b>，可同時監測多種元素；靈敏、適用範圍廣</td><td>destructive；儀器昂貴</td></tr>
+    </table>
+    <p>TCD、FID、ECD 三種上課有教，優先背這三列。另外三種上課沒講，內容整理自課本 27B-4。</p>
+  </div></details>
+</div>
+
+<!-- ════════════ 英文名詞 ════════════ -->
+<div id="vocab" class="section-heading sh-amber">
+  <span class="num">Aa</span>
+  <span class="label">英文名詞 · 看到題目要認得</span>
+  <span class="rule"></span>
+</div>
+
+<table>
+  <tr><th style="width:38%">英文</th><th>中文／意思</th></tr>
+  <tr><td>shielded／deshielded</td><td>被遮蔽（δ 小）／去遮蔽（δ 大）</td></tr>
+  <tr><td>upfield／downfield</td><td>圖譜右邊（δ 小）／左邊（δ 大）</td></tr>
+  <tr><td>induced／effective magnetic field</td><td>感應磁場 B_in／有效磁場 B_eff</td></tr>
+  <tr><td>magnetogyric ratio</td><td>磁旋比 γ</td></tr>
+  <tr><td>chemically equivalent</td><td>化學等價</td></tr>
+  <tr><td>spin-spin coupling／splitting</td><td>自旋耦合／峰的分裂</td></tr>
+  <tr><td>coupling constant</td><td>耦合常數 J（Hz）</td></tr>
+  <tr><td>singlet, doublet, triplet, quartet</td><td>1、2、3、4 重峰</td></tr>
+  <tr><td>mobile phase／stationary phase</td><td>移動相／固定相</td></tr>
+  <tr><td>retention time／retention factor</td><td>滯留時間 t_R／滯留因子 k</td></tr>
+  <tr><td>distribution constant</td><td>分布常數 K</td></tr>
+  <tr><td>selectivity factor</td><td>選擇性因子 α</td></tr>
+  <tr><td>plate number／plate height</td><td>板數 N／板高 H</td></tr>
+  <tr><td>carrier gas</td><td>載流氣體</td></tr>
+  <tr><td>septum</td><td>進樣口的隔墊</td></tr>
+  <tr><td>temperature programming</td><td>程式升溫</td></tr>
+  <tr><td>thermal conductivity</td><td>熱傳導度</td></tr>
+  <tr><td>filament</td><td>燈絲（TCD 的加熱絲）</td></tr>
+  <tr><td>pyrolyzed</td><td>被高溫裂解</td></tr>
+  <tr><td>eluate／elution</td><td>流出物／沖提</td></tr>
+  <tr><td>packed／open tubular／capillary column</td><td>填充／開管／毛細管柱</td></tr>
+  <tr><td>fused silica</td><td>熔融二氧化矽</td></tr>
+  <tr><td>diatomaceous earth</td><td>矽藻土</td></tr>
+  <tr><td>silanol group／silanization</td><td>矽醇基 Si–OH／矽烷化</td></tr>
+  <tr><td>adsorption</td><td>吸附</td></tr>
+  <tr><td>tailing／distorted peak</td><td>拖尾／變形的峰</td></tr>
+  <tr><td>bleeding</td><td>固定相流失</td></tr>
+  <tr><td>cross-linking</td><td>交聯</td></tr>
+  <tr><td>volatility／volatile</td><td>揮發性／易揮發的</td></tr>
+  <tr><td>chemical inertness</td><td>化學惰性</td></tr>
+</table>
+
+
+</main>
+</div>
+</body>
+</html>
